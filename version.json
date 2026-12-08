@@ -1,0 +1,9 @@
+{
+  "version": "4.1.5",
+  "title": "Updates & What's New",
+  "notes": [
+    "In-app notification when a newer release is available.",
+    "Update now or dismiss until the next app launch.",
+    "Release history and manual update check in Profile."
+  ]
+}
