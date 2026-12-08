@@ -18,3 +18,6 @@ Automated syntax and regression tests, real iPhone camera and offline tests, bac
 
 ## Implemented domain boundaries
 `src/workout-domain.js` builds drafts and finds prior sessions; `src/analytics-domain.js` calculates weekly totals and records using a supplied timed-exercise classifier; `src/profile-storage.js` owns persistence and blocks writes after an unreadable load. These are classic scripts, not ES modules. UI and camera logic remain in app.js.
+
+## Feature boundaries
+Form coach, timers, training preferences, exercise library and analytics UI are now separate classic scripts loaded before app.js. They still share browser globals; this is an incremental extraction, not full dependency isolation. Profile orchestration, main render and event handlers remain in app.js. Staging packaging uses separate storage/cache names; see STAGING.md.
