@@ -1,9 +1,9 @@
 {
-  "version": "4.2.1",
-  "title": "Camera & Recording Review",
+  "version": "4.3.0",
+  "title": "Training Goals & Smart Workouts",
   "notes": [
-    "Full-screen camera with hidden navigation and compact controls.",
-    "Stay in camera mode after recording, with manual stop and optional countdown.",
-    "Unified rep counting, depth results, synchronized playback skeleton and angle chart."
+    "Improved iPhone input sizing and zoom-aware navigation.",
+    "Training goals, optional body measurements and history-based progression guidance.",
+    "Exercise guides with illustrated movement cues and integrated timed sets."
   ]
 }
