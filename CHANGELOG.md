@@ -7,3 +7,8 @@
 - Personal records for weight, repetitions and timed sets.
 - Optional reps in reserve and effort-aware progression.
 Earlier releases remain documented in the app's release history.
+
+## Additional unreleased foundation work
+- Extract workout and analytics calculations.
+- Centralize profile persistence and protect unreadable saved data.
+- Add regression tests for draft construction, records, weekly totals, legacy data, corrupted data and quota failure.
