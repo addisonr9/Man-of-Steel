@@ -1,9 +1,9 @@
 {
-  "version": "4.2.0",
-  "title": "Live Form Coach",
+  "version": "4.2.1",
+  "title": "Camera & Recording Review",
   "notes": [
-    "Full-viewport camera with fixed record, stop, zoom and exit controls.",
-    "Automatic squat tracking and live depth feedback with confidence-aware colors.",
-    "Timestamped pose samples and downloadable recording analysis."
+    "Full-screen camera with hidden navigation and compact controls.",
+    "Stay in camera mode after recording, with manual stop and optional countdown.",
+    "Unified rep counting, depth results, synchronized playback skeleton and angle chart."
   ]
 }
