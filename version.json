@@ -1,9 +1,9 @@
 {
-  "version": "4.3.0",
-  "title": "Training Goals & Smart Workouts",
+  "version": "4.4.0",
+  "title": "Training Intelligence",
   "notes": [
-    "Improved iPhone input sizing and zoom-aware navigation.",
-    "Training goals, optional body measurements and history-based progression guidance.",
-    "Exercise guides with illustrated movement cues and integrated timed sets."
+    "Weekly muscle heat map and training report.",
+    "Automatic personal records for weight, repetitions and timed sets.",
+    "Optional reps in reserve per set, with effort-aware progression guidance."
   ]
 }
