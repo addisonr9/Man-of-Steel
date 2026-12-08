@@ -29,7 +29,7 @@ test('local date is padded',()=>assert.equal(localDay(new Date(2026,0,2,12)), '2
 test('external scripts parse and appear in order and offline cache',()=>{
   const html=read('index.html'),sw=read('sw.js');
   let last=-1;
-  for(const p of ['src/domain-utils.js','src/app.js','src/startup.js']){
+  for(const p of ['src/domain-utils.js','src/workout-domain.js','src/analytics-domain.js','src/app.js','src/startup.js']){
     new vm.Script(read(p));
     const at=html.indexOf(p);
     assert.ok(at>last);last=at;
@@ -44,4 +44,29 @@ test('storage keys and release metadata remain compatible',()=>{
   assert.ok(app.includes("'man-of-steel-profiles-v1'"));
   assert.ok(app.includes("'bowflex-web-v1'"));
   assert.ok(app.includes("APP_VERSION='"+version+"'"));
+});
+
+vm.runInContext(read('src/workout-domain.js'),ctx);
+vm.runInContext(read('src/analytics-domain.js'),ctx);
+const json = x => JSON.parse(JSON.stringify(x));
+test('workout drafts preserve completed values without marking new sets complete',()=>{
+ const ex=[['Bench Press',20,10,'8-12',2]];
+ const h={exercises:[{name:'Bench Press',sets:[{w:25,r:12,c:true,rir:2},{w:30,r:11,c:false}]}]};
+ assert.deepEqual(json(ctx.buildWorkoutDraft(ex,h)),[[{w:25,r:12,c:false},{w:20,r:10,c:false}]]);
+ assert.deepEqual(json(ctx.buildWorkoutDraft(ex,h,true)),[[{w:25,r:12,c:true,rir:2},{w:30,r:11,c:false}]]);
+});
+test('last session selects matching plan and completed sets',()=>{
+ const h=[{name:'A',planId:'p',exercises:[{sets:[{c:true}]}]},{name:'A',planId:'q',exercises:[{sets:[{c:true}]}]}];
+ assert.equal(ctx.findLastWorkoutSession(h,{name:'A'},'p'),h[0]);
+});
+test('weekly summary counts completed sets and distinguishes seconds from volume',()=>{
+ const now=new Date(2026,11,8,12);
+ const h=[{date:now.toISOString(),exercises:[{name:'bench press',sets:[{w:20,r:10,c:true,rir:2},{w:99,r:99,c:false}]},{name:'plank',timed:true,sets:[{w:0,r:45,c:true}]}]}];
+ const r=ctx.summarizeWorkoutWeek(h,0,now,e=>!!e.timed);
+ assert.equal(r.count,2);assert.equal(r.reps,10);assert.equal(r.seconds,45);assert.equal(r.volume,200);assert.equal(r.days,1);assert.equal(r.muscles.Chest,1);
+});
+test('records ignore incomplete sets and recognize improvements',()=>{
+ const h=[{date:'2026-12-01',exercises:[{name:'Bench Press',sets:[{w:20,r:10,c:true}]}]},{date:'2026-12-02',exercises:[{name:'Bench Press',sets:[{w:20,r:12,c:true},{w:100,r:100,c:false}]}]}];
+ const r=ctx.computeWorkoutRecords(h,()=>false);
+ assert.equal(r.events.length,1);assert.equal(r.events[0].value,12);assert.equal(r.events[0].previous,10);
 });
