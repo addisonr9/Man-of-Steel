@@ -4,3 +4,5 @@ Envelope: {active, items}; each profile has id, name, routine, data, and may hav
 Data: {day, drafts, history}; draft sets have w (lb), r (repetitions or seconds), c (completed), optional rir. History entries have date, name, optional planId, exercises and sets; timed exercise flag is optional.
 Do not rename keys or change existing values in the initial refactor. Existing profile backup JSON is a separate import/export contract; keep it compatible.
 Future schema changes: add explicit schemaVersion, validate before migration, retain original bytes until successful write, test legacy/current/invalid fixtures and quota failure. Never infer a successful backup from a failed write.
+
+The storage adapter now rejects unreadable or unsupported-version current data without overwriting it or falling back to legacy data. Legacy data is loaded only when the current key is absent. Existing unversioned payloads remain supported; a full versioned migration system is not yet implemented. A failed initial read locks writes for the current session.
