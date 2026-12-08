@@ -1,9 +1,9 @@
 {
-  "version": "4.1.6",
-  "title": "Workout Import & Export",
+  "version": "4.2.0",
+  "title": "Live Form Coach",
   "notes": [
-    "Import a shared workout program from a JSON file or pasted JSON.",
-    "Export individual saved programs without personal profile data or workout history.",
-    "Preview imported training days and exercises before saving as a separate program."
+    "Full-viewport camera with fixed record, stop, zoom and exit controls.",
+    "Automatic squat tracking and live depth feedback with confidence-aware colors.",
+    "Timestamped pose samples and downloadable recording analysis."
   ]
 }
