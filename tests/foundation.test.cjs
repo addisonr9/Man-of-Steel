@@ -29,7 +29,7 @@ test('local date is padded',()=>assert.equal(localDay(new Date(2026,0,2,12)), '2
 test('external scripts parse and appear in order and offline cache',()=>{
   const html=read('index.html'),sw=read('sw.js');
   let last=-1;
-  for(const p of ['src/domain-utils.js','src/workout-domain.js','src/analytics-domain.js','src/app.js','src/startup.js']){
+  for(const p of ['src/domain-utils.js','src/workout-domain.js','src/analytics-domain.js','src/profile-storage.js','src/app.js','src/startup.js']){
     new vm.Script(read(p));
     const at=html.indexOf(p);
     assert.ok(at>last);last=at;
@@ -69,4 +69,25 @@ test('records ignore incomplete sets and recognize improvements',()=>{
  const h=[{date:'2026-12-01',exercises:[{name:'Bench Press',sets:[{w:20,r:10,c:true}]}]},{date:'2026-12-02',exercises:[{name:'Bench Press',sets:[{w:20,r:12,c:true},{w:100,r:100,c:false}]}]}];
  const r=ctx.computeWorkoutRecords(h,()=>false);
  assert.equal(r.events.length,1);assert.equal(r.events[0].value,12);assert.equal(r.events[0].previous,10);
+});
+
+vm.runInContext(read('src/profile-storage.js'),ctx);
+function memoryStorage(initial={}){const m=new Map(Object.entries(initial));return {getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,v)}}
+const defaults=()=>({active:'original',items:[{id:'original',routine:[],data:{history:[],drafts:{}}}]});
+test('legacy history migrates without deleting old key',()=>{
+ const legacy=JSON.stringify({history:[{name:'A'}],drafts:{}});
+ const store=memoryStorage({old:legacy}),adapter=ctx.createProfileStorage(()=>store,'current','old');
+ const result=adapter.load(defaults());assert.equal(result.ok,true);assert.equal(result.profiles.items[0].data.history.length,1);
+ adapter.write(result.profiles);assert.equal(store.getItem('old'),legacy);assert.ok(store.getItem('current'));
+});
+test('corrupt and unknown version profiles cannot be overwritten',()=>{
+ for(const raw of ['{broken',JSON.stringify({...defaults(),schemaVersion:99})]){
+ const store=memoryStorage({current:raw}),adapter=ctx.createProfileStorage(()=>store,'current','old');
+ assert.equal(adapter.load(defaults()).ok,false);assert.throws(()=>adapter.write(defaults()));assert.equal(store.getItem('current'),raw);
+ }
+});
+test('current data round trips and write failure propagates',()=>{
+ const original=JSON.stringify(defaults()),store=memoryStorage({current:original}),adapter=ctx.createProfileStorage(()=>store,'current','old');
+ const result=adapter.load(defaults());assert.equal(result.ok,true);adapter.write(result.profiles);assert.equal(store.getItem('current'),original);
+ store.setItem=()=>{throw Error('quota')};assert.throws(()=>adapter.write(result.profiles),/quota/);
 });
