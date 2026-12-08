@@ -15,3 +15,6 @@ Dependencies should flow from UI to domain services to storage adapters; domain 
 Shared mutable state, compressed source, local-only data, camera/device variability, service worker cache/version coordination. Do not silently overwrite invalid storage. Validate imported data and test round trips. Cloud sync/authentication and video retention require separate privacy and security designs.
 ## Release gate
 Automated syntax and regression tests, real iPhone camera and offline tests, backup/restore verification, reviewed pull request, synchronized release metadata and cache revision. Do not deploy until these pass.
+
+## Implemented domain boundaries
+`src/workout-domain.js` builds drafts and finds prior sessions; `src/analytics-domain.js` calculates weekly totals and records using a supplied timed-exercise classifier; `src/profile-storage.js` owns persistence and blocks writes after an unreadable load. These are classic scripts, not ES modules. UI and camera logic remain in app.js.
