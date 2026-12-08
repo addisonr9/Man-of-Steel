@@ -1,9 +1,9 @@
 {
-  "version": "4.1.5",
-  "title": "Updates & What's New",
+  "version": "4.1.6",
+  "title": "Workout Import & Export",
   "notes": [
-    "In-app notification when a newer release is available.",
-    "Update now or dismiss until the next app launch.",
-    "Release history and manual update check in Profile."
+    "Import a shared workout program from a JSON file or pasted JSON.",
+    "Export individual saved programs without personal profile data or workout history.",
+    "Preview imported training days and exercises before saving as a separate program."
   ]
 }
