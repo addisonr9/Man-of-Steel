@@ -2,7 +2,7 @@
 function createProfileStorage(getStorage,profileKey,legacyKey){
  let locked=false;
  return {
-  load(defaultProfiles){
+  load(defaultProfiles,createLegacyProfile){
    try{
     const store=getStorage(),raw=store.getItem(profileKey);
     if(raw!==null){
@@ -15,6 +15,8 @@ function createProfileStorage(getStorage,profileKey,legacyKey){
     if(legacy!==null){
      const x=JSON.parse(legacy);
      if(!x||!Array.isArray(x.history)||!x.drafts||typeof x.drafts!=='object')throw Error('Invalid legacy data');
+     if(typeof createLegacyProfile==='function'){const p=createLegacyProfile(x);return {profiles:{active:p.id,items:[p]},ok:true};}
+     if(!defaultProfiles.items[0])throw Error('Legacy profile factory required');
      defaultProfiles.items[0].data=x;
     }
     return {profiles:defaultProfiles,ok:true};
