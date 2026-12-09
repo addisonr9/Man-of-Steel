@@ -11,3 +11,5 @@ function cleanMeasurements(m){const o={};if(Number.isFinite(m?.weightLb)&&m.weig
 // Onboarding display policy: an internal fallback routine is not an active program.
 function hasActiveWorkoutProgram(p){return !!(p&&!p.needsPlan&&Array.isArray(p.plans)&&p.plans.some(a=>a.id===p.activePlan&&Array.isArray(a.routine)&&a.routine.length));}
 function workoutPageStats(tab,hasProgram,historyCount){if(tab==='Workout'&&hasProgram)return 'weekly';if(historyCount>0&&tab==='History')return 'history';if(historyCount>0&&tab==='Progress')return hasProgram?'full':'history';return 'none';}
+
+function forgePageTitle(tab){return ({Workout:'Workout',Library:'Library',History:'History',Progress:'Progress',Coach:'ForgeForm',Profile:'Profile',Plan:'Training plan'})[tab]||'The Forge';}
