@@ -29,7 +29,7 @@ test('local date is padded',()=>assert.equal(localDay(new Date(2026,0,2,12)), '2
 test('external scripts parse and appear in order and offline cache',()=>{
   const html=read('index.html'),sw=read('sw.js');
   let last=-1;
-  for(const p of ['src/domain-utils.js','src/workout-domain.js','src/analytics-domain.js','src/profile-storage.js','src/form-coach.js','src/training-goals.js','src/timers.js','src/exercise-library.js','src/analytics-ui.js','src/app.js','src/startup.js']){
+  for(const p of ['src/domain-utils.js','src/workout-domain.js','src/analytics-domain.js','src/profile-storage.js','src/form-coach.js','src/training-goals.js','src/timers.js','src/exercise-library.js','src/analytics-ui.js','src/app.js','src/forge-fire.js','src/startup.js']){
     new vm.Script(read(p));
     const at=html.indexOf(p);
     assert.ok(at>last);last=at;
