@@ -47,10 +47,10 @@ async function run(engine,name,url){
   if(name==='chromium'){
    await page.evaluate(()=>navigator.serviceWorker.ready);
    await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-   await context.setOffline(true);await page.reload();await visible('[data-enter]');assert.equal(await page.locator('[data-enter]').count(),2);
+   await context.setOffline(true);await page.reload();await visible('[data-enter="0"]');await visible('[data-enter="1"]');assert.equal(await page.locator('[data-enter]').count(),2);console.log(name+': both profiles restored offline');
    await context.setOffline(false);
   }
   assert.deepEqual(errors,[]);console.log(name+': onboarding, navigation, workout, backup/import, reload and custom plan passed');
  }catch(e){await page.screenshot({path:'browser-failure-'+name+'.png',fullPage:true}).catch(()=>{});throw e;}finally{await browser.close();}
 }
-(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));try{const url='http://127.0.0.1:'+server.address().port+'/';await run(chromium,'chromium',url);await run(webkit,'webkit',url);}finally{server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));try{const url='http://127.0.0.1:'+server.address().port+'/';const results=await Promise.allSettled([run(chromium,'chromium',url),run(webkit,'webkit',url)]);const failed=results.filter(r=>r.status==='rejected');if(failed.length)throw new AggregateError(failed.map(r=>r.reason),'Browser acceptance failures');}finally{server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
