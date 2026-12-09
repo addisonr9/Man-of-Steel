@@ -124,3 +124,5 @@ test('existing profiles survive new empty defaults',()=>{
  const existing=defaults(),store=memoryStorage({current:JSON.stringify(existing)}),adapter=ctx.createProfileStorage(()=>store,'current','old');
  assert.deepEqual(json(adapter.load({active:null,items:[]}).profiles),existing);
 });
+
+test('page titles match navigation including ForgeForm',()=>{for(const t of ['Workout','Library','History','Progress','Profile'])assert.equal(ctx.forgePageTitle(t),t);assert.equal(ctx.forgePageTitle('Coach'),'ForgeForm');});
