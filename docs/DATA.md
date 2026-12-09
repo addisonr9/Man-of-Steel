@@ -6,3 +6,6 @@ Do not rename keys or change existing values in the initial refactor. Existing p
 Future schema changes: add explicit schemaVersion, validate before migration, retain original bytes until successful write, test legacy/current/invalid fixtures and quota failure. Never infer a successful backup from a failed write.
 
 The storage adapter now rejects unreadable or unsupported-version current data without overwriting it or falling back to legacy data. Legacy data is loaded only when the current key is absent. Existing unversioned payloads remain supported; a full versioned migration system is not yet implemented. A failed initial read locks writes for the current session.
+
+## v5 additive schema
+Successful writes add schemaVersion: 1 to the envelope while retaining every existing field. Unversioned payloads remain readable. Unknown versions are rejected on load and rechecked before write. No keys are renamed. This is not a full concurrency or recovery system: same-version multi-tab edits can still conflict. Back up before upgrades and verify recovery on device.
