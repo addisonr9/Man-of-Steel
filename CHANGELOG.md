@@ -1,6 +1,7 @@
 # Changelog
 
 ### Forge branding preview
+- Add procedural fire and flying sparks on startup; update vector anvil logo.
 - Rename visible app branding to The Forge and coaching tab to ForgeForm.
 - Add ember theme and reduced-motion-aware launch animation.
 - Preserve profile keys, backup format and app origin.
