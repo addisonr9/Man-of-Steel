@@ -106,3 +106,21 @@ test('statistics only appear on relevant pages',()=>{
  assert.equal(ctx.workoutPageStats('Progress',true,10),'full');
  assert.equal(ctx.workoutPageStats('Progress',false,10),'history');
 });
+
+test('fresh install starts with no profiles and persists empty state',()=>{
+ const store=memoryStorage(),adapter=ctx.createProfileStorage(()=>store,'current','old');
+ const empty={active:null,items:[]};
+ const result=adapter.load(empty,()=>{throw Error('Unexpected migration')});
+ assert.equal(result.ok,true);assert.deepEqual(json(result.profiles),empty);
+ adapter.write(result.profiles);assert.deepEqual(json(adapter.load(empty).profiles),empty);
+});
+test('legacy workouts still migrate when fresh defaults are empty',()=>{
+ const old={history:[{name:'A'}],drafts:{}};
+ const store=memoryStorage({old:JSON.stringify(old)}),adapter=ctx.createProfileStorage(()=>store,'current','old');
+ const result=adapter.load({active:null,items:[]},data=>({id:'original',name:'My Profile',routine:[],data}));
+ assert.equal(result.ok,true);assert.equal(result.profiles.active,'original');assert.deepEqual(json(result.profiles.items[0].data),old);
+});
+test('existing profiles survive new empty defaults',()=>{
+ const existing=defaults(),store=memoryStorage({current:JSON.stringify(existing)}),adapter=ctx.createProfileStorage(()=>store,'current','old');
+ assert.deepEqual(json(adapter.load({active:null,items:[]}).profiles),existing);
+});
