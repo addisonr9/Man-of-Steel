@@ -91,3 +91,18 @@ test('current data round trips and write failure propagates',()=>{
  const result=adapter.load(defaults());assert.equal(result.ok,true);adapter.write(result.profiles);assert.equal(store.getItem('current'),original);
  store.setItem=()=>{throw Error('quota')};assert.throws(()=>adapter.write(result.profiles),/quota/);
 });
+
+test('onboarding never treats fallback routine as an active program',()=>{
+ const plan={id:'p',routine:[{name:'A'}]};
+ assert.equal(ctx.hasActiveWorkoutProgram({needsPlan:true,plans:[plan],activePlan:'p'}),false);
+ assert.equal(ctx.hasActiveWorkoutProgram({needsPlan:false,plans:[],activePlan:null}),false);
+ assert.equal(ctx.hasActiveWorkoutProgram({needsPlan:false,plans:[plan],activePlan:'p'}),true);
+});
+test('statistics only appear on relevant pages',()=>{
+ for(const tab of ['Workout','Library','History','Progress','Coach','Profile'])assert.equal(ctx.workoutPageStats(tab,false,0),'none');
+ for(const tab of ['Library','Coach','Profile'])assert.equal(ctx.workoutPageStats(tab,true,10),'none');
+ assert.equal(ctx.workoutPageStats('Workout',true,0),'weekly');
+ assert.equal(ctx.workoutPageStats('History',true,10),'history');
+ assert.equal(ctx.workoutPageStats('Progress',true,10),'full');
+ assert.equal(ctx.workoutPageStats('Progress',false,10),'history');
+});
