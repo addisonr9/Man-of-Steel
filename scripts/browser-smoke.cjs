@@ -8,15 +8,15 @@ async function run(engine,name,url){
  const browser=await engine.launch({headless:true});
  const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,acceptDownloads:true});
  const page=await context.newPage(),errors=[];
- page.on('pageerror',e=>errors.push(e.message));
+ page.on('pageerror',e=>{errors.push(e.message);console.error(name+' page error: '+e.message);});
  page.on('dialog',d=>d.type()==='prompt'?d.accept('Browser Test'):d.accept());
  const visible=async sel=>page.locator(sel).waitFor({state:'visible'});
  const heading=async title=>{await page.waitForFunction(t=>document.querySelector('#pageTitle')?.textContent===t,title);};
- const tab=async (key,title=key)=>{await page.locator('[data-tab="'+key+'"]').click();await heading(title);};
+ const tab=async (key,title=key)=>{await page.locator('[data-tab="'+key+'"]').click();await heading(title);console.log(name+': '+key+' -> '+title);};
  try{
   await page.goto(url);await visible('#entryCreate');assert.equal(await page.locator('[data-enter]').count(),0);
   await page.locator('#entryCreate').click();await heading('Library');
-  await tab('Workout');assert.equal(await page.locator('#finish').count(),0);
+  await tab('Workout','Library');assert.equal(await page.locator('#finish').count(),0);assert.equal(await page.locator('[data-tab="Library"]').getAttribute('aria-current'),'page');console.log(name+': new profile correctly redirects Workout to Library');
   await tab('History');assert.match(await page.locator('#app').innerText(),/No workouts yet/);
   await tab('Progress');assert.match(await page.locator('#app').innerText(),/Your journey starts here/);
   await tab('Coach','ForgeForm');await visible('#coachExercise');
