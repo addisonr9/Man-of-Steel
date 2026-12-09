@@ -19,6 +19,15 @@ jobs:
           grep -q mos-preview-profiles-v1 staging-dist/src/app.js
           grep -q mos-preview- staging-dist/sw.js
           grep -q 'STAGING' staging-dist/index.html
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node scripts/browser-smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: forge-browser-failures
+          path: browser-failure-*.png
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
           name: man-of-steel-staging
