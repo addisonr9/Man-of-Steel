@@ -88,7 +88,7 @@ test('corrupt and unknown version profiles cannot be overwritten',()=>{
 });
 test('current data round trips and write failure propagates',()=>{
  const original=JSON.stringify(defaults()),store=memoryStorage({current:original}),adapter=ctx.createProfileStorage(()=>store,'current','old');
- const result=adapter.load(defaults());assert.equal(result.ok,true);adapter.write(result.profiles);assert.equal(store.getItem('current'),original);
+ const result=adapter.load(defaults());assert.equal(result.ok,true);adapter.write(result.profiles);assert.deepEqual(JSON.parse(store.getItem('current')),{...JSON.parse(original),schemaVersion:1});
  store.setItem=()=>{throw Error('quota')};assert.throws(()=>adapter.write(result.profiles),/quota/);
 });
 
@@ -112,7 +112,7 @@ test('fresh install starts with no profiles and persists empty state',()=>{
  const empty={active:null,items:[]};
  const result=adapter.load(empty,()=>{throw Error('Unexpected migration')});
  assert.equal(result.ok,true);assert.deepEqual(json(result.profiles),empty);
- adapter.write(result.profiles);assert.deepEqual(json(adapter.load(empty).profiles),empty);
+ adapter.write(result.profiles);assert.deepEqual(json(adapter.load(empty).profiles),{...empty,schemaVersion:1});
 });
 test('legacy workouts still migrate when fresh defaults are empty',()=>{
  const old={history:[{name:'A'}],drafts:{}};
@@ -126,3 +126,6 @@ test('existing profiles survive new empty defaults',()=>{
 });
 
 test('page titles match navigation including ForgeForm',()=>{for(const t of ['Workout','Library','History','Progress','Profile'])assert.equal(ctx.forgePageTitle(t),t);assert.equal(ctx.forgePageTitle('Coach'),'ForgeForm');});
+
+test('schema tagging preserves every profile field and rejects future versions',()=>{const p={...defaults(),extra:'keep',items:[{...defaults().items[0],measurements:{weightLb:185},plans:[{id:'a'}]}]};assert.deepEqual(json(ctx.versionProfileEnvelope(p)),{...p,schemaVersion:1});assert.throws(()=>ctx.versionProfileEnvelope({...p,schemaVersion:2}));});
+test('a future version written by another tab is not overwritten',()=>{const store=memoryStorage({current:JSON.stringify(defaults())}),adapter=ctx.createProfileStorage(()=>store,'current','old');adapter.load(defaults());const future=JSON.stringify({...defaults(),schemaVersion:2});store.setItem('current',future);assert.throws(()=>adapter.write(defaults()));assert.equal(store.getItem('current'),future);});
