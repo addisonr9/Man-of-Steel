@@ -1,5 +1,11 @@
 # Changelog
 
+### Forge branding preview
+- Rename visible app branding to The Forge and coaching tab to ForgeForm.
+- Add ember theme and reduced-motion-aware launch animation.
+- Preserve profile keys, backup format and app origin.
+- Selected background artwork and raster app icons still need integration.
+
 All notable documented changes to Man of Steel Training are recorded here, newest first. Historical version labels are preserved as originally published. Dates are omitted where not verified. Update this file with each notable change; keep user-facing release notes and version metadata synchronized when publishing.
 
 ## Unreleased — v5.0 Architecture and Sustainability
