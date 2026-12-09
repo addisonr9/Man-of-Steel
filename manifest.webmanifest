@@ -1,12 +1,12 @@
 {
   "id": "./",
-  "name": "Man of Steel Training",
-  "short_name": "Man of Steel",
+  "name": "The Forge",
+  "short_name": "The Forge",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0a1119",
-  "theme_color": "#0a1119",
+  "background_color": "#151311",
+  "theme_color": "#151311",
   "icons": [
     {
       "src": "icon-192.png",
