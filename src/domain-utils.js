@@ -7,3 +7,7 @@ function formatSetTime(sec){sec=Math.max(0,Math.floor(sec));return Math.floor(se
 function validRIR(n){return Number.isInteger(n)&&n>=0&&n<=5}
 
 function cleanMeasurements(m){const o={};if(Number.isFinite(m?.weightLb)&&m.weightLb>=30&&m.weightLb<=1000)o.weightLb=m.weightLb;if(Number.isFinite(m?.heightIn)&&m.heightIn>=24&&m.heightIn<=108)o.heightIn=m.heightIn;return o}
+
+// Onboarding display policy: an internal fallback routine is not an active program.
+function hasActiveWorkoutProgram(p){return !!(p&&!p.needsPlan&&Array.isArray(p.plans)&&p.plans.some(a=>a.id===p.activePlan&&Array.isArray(a.routine)&&a.routine.length));}
+function workoutPageStats(tab,hasProgram,historyCount){if(tab==='Workout'&&hasProgram)return 'weekly';if(historyCount>0&&tab==='History')return 'history';if(historyCount>0&&tab==='Progress')return hasProgram?'full':'history';return 'none';}
