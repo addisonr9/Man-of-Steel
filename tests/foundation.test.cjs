@@ -170,3 +170,10 @@ test('profile avatars accept only bounded JPEG data or approved presets',()=>{
  assert.equal(scope.cleanAvatar('flame'),'flame');assert.equal(scope.cleanAvatar('https://example.com/photo.jpg'),null);assert.equal(scope.cleanAvatar('data:image/svg+xml;base64,AAAA'),null);assert.equal(scope.cleanAvatar('data:image/jpeg;base64,AAAA'),'data:image/jpeg;base64,AAAA');assert.equal(scope.cleanAvatar('data:image/jpeg;base64,'+'A'.repeat(100000)),null);assert.equal(scope.cleanAvatar(undefined),null);
  assert.match(app,/avatar:cleanAvatar\(x.avatar\)/);assert.match(app,/avatar:cleanAvatar\(p.avatar\)/);
 });
+
+test('profile settings have one header avatar and collapsed sections in preferred order',()=>{
+ const app=read('src/app.js');const identity=app.slice(app.indexOf('<div class="profile-identity">'),app.indexOf('<h2>Manage profile</h2>'));
+ assert.match(identity,/<div class="profile-identity"><div>/);assert.doesNotMatch(identity,/avatarMarkup/);assert.match(identity,/id="signOut"/);
+ assert.match(app,/details\.open=opened\.has\(name\);/);
+ const appearance=app.indexOf('<h2>Appearance</h2>',app.indexOf('<h2>Manage profile</h2>'));assert.ok(appearance>=0);assert.ok(app.indexOf('${releaseHistory()}${musicSettings()}',appearance)>appearance);
+});
