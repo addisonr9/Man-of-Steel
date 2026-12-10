@@ -1,9 +1,9 @@
 {
-  "version": "4.4.0",
-  "title": "Training Intelligence",
+  "version": "5.0.0",
+  "title": "Forge Motion & ForgeForm",
   "notes": [
-    "Weekly muscle heat map and training report.",
-    "Automatic personal records for weight, repetitions and timed sets.",
-    "Optional reps in reserve per set, with effort-aware progression guidance."
+    "34 exercise illustrations and movement guidance.",
+    "Six experimental camera tracking modes, recorded set review and repetition replay.",
+    "Optional local movement summaries in ForgeMetrics."
   ]
 }
