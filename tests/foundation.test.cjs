@@ -154,3 +154,13 @@ test('home prioritizes weekly progress before the workout card',()=>{
 test('set completion controls opt out of double-tap zoom',()=>{
  assert.match(read('src/styles.css'),/button\[data-check\]\s*\{\s*touch-action:\s*manipulation\s*\}/);
 });
+
+
+test('compact header retains accessible page title and a single profile control',()=>{
+ const html=read('index.html'),app=read('src/app.js'),css=read('src/styles.css');
+ assert.match(html,/<h1 id="pageTitle" class="header-screen-title"/);
+ assert.match(html,/<button type="button" id="headerProfile" class="header-avatar" aria-label="Open profile settings"/);
+ assert.match(app,/getElementById\('headerProfile'\)\.onclick/);
+ assert.doesNotMatch(app,/<div class="profile-strip">/);
+ assert.match(css,/\.header-screen-title\{[^}]*clip-path:inset\(50%\)/);
+});
