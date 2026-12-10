@@ -157,3 +157,6 @@ body.has-photo [data-screen=Workout] .exercise-card{background:#181a1eea}
 
 /* Earned momentum: green for actual positive training milestones. */
 .metric-momentum{font-size:13px;font-weight:600;line-height:1.45;color:var(--muted);margin:8px 0 5px;overflow-wrap:anywhere}.metric-momentum.positive{color:#a4e0b9}.metric-snapshot .metric-momentum{margin-top:12px}.metric-animate .metric-momentum{animation:forge-reveal .35s ease-out both;animation-delay:.18s}@media(prefers-reduced-motion:reduce){.metric-animate .metric-momentum{animation:none}}
+
+/* Prevent rapid set-completion taps from triggering browser double-tap zoom; retain pinch zoom. */
+button[data-check]{touch-action:manipulation}
