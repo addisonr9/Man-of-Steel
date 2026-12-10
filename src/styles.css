@@ -42,3 +42,35 @@ nav button svg{width:23px;height:23px}nav button:focus-visible{outline-offset:-2
 #launch{background:#0c0d0f;animation:none!important}#launch img{width:92px;height:92px;filter:none}#launch strong{font-size:26px;letter-spacing:.13em;text-shadow:none}#launch small{color:var(--muted);text-shadow:none}.forge-flames,.forge-embers,#forgeFire{display:none!important}
 .music-card{border:0}.music-launch{background:var(--mint);color:#16110e}.report-stats div{background:#202226}.pr-toast{background:#18251e}.record-list .line{border-color:var(--line)}footer{font-size:11px;color:var(--muted)}.danger-button{background:#321d22;color:#ffb4b4;border-color:#74434a}#updateNotice{background:#181a1e;border-color:var(--mint)}
 @media(max-width:360px){main{padding-left:12px;padding-right:12px}.home-day span{width:28px;height:28px}.home-stats strong{font-size:24px}.set{gap:5px}}
+
+/* Minimal profile entry: identity first, quiet actions, short transitions. */
+#entry{max-width:460px;min-height:calc(100dvh - env(safe-area-inset-top));padding:32px 24px max(28px,env(safe-area-inset-bottom));justify-content:center;align-items:stretch}
+.entry-shell{width:100%;animation:entry-arrive .25s ease-out both}
+.entry-brand{display:flex;align-items:center;gap:9px;margin:0 0 38px;color:#f5f5f5;font-size:19px;letter-spacing:.13em;font-weight:750}
+.entry-brand .entry-logo{width:36px;height:36px;border-radius:9px;margin:0}
+#entry .entry-heading h1{text-align:left;font-size:clamp(30px,8vw,38px);line-height:1.14;letter-spacing:-.045em;outline:none}
+#entry .entry-heading .entry-sub{text-align:left;margin:8px 0 24px;font-size:15px}
+.entry-list{display:grid;gap:0;border-top:1px solid var(--line)}
+.entry-list:empty{display:none}
+.entry-profile{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;gap:13px;align-items:center;min-height:76px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 2px;background:transparent;text-align:left}
+.entry-profile:active{background:#181a1e}
+.entry-avatar{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#24262a;color:#f5f5f5;font-size:14px;font-weight:650;letter-spacing:.02em}
+.entry-identity{min-width:0;overflow-wrap:anywhere}
+.entry-profile strong{font-size:16px;font-weight:650}
+.entry-profile small{margin-top:2px;font-size:12px;color:var(--muted)}
+.entry-chevron{width:20px;height:20px;color:var(--muted)}
+.entry-actions{display:grid;gap:8px;margin-top:22px}
+.entry-add{display:flex;align-items:center;justify-content:center;gap:8px;background:#202226;border:1px solid var(--line);color:#f5f5f5;min-height:48px}
+.entry-add.primary{background:var(--mint);color:#16110e;border-color:transparent;margin:0}
+.entry-add span{font-size:22px;font-weight:400;line-height:1}
+.entry-import{background:transparent;color:var(--muted);font-size:13px}
+#entry .entry-note{margin:28px 0 0;text-align:center;font-size:11px}
+#entry.entry-leaving .entry-shell{animation:entry-depart .18s ease-in both;pointer-events:none}
+#trainingMain.enter-dashboard{animation:dashboard-arrive .24s ease-out both}
+nav.enter-dashboard{animation:nav-arrive .24s ease-out both}
+@keyframes entry-arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes entry-depart{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-5px)}}
+@keyframes dashboard-arrive{from{opacity:0}to{opacity:1}}
+@keyframes nav-arrive{from{opacity:0}to{opacity:1}}
+@media(max-height:600px){#entry{justify-content:flex-start;padding-top:24px}.entry-brand{margin-bottom:24px}}
+@media(prefers-reduced-motion:reduce){.entry-shell,#entry.entry-leaving .entry-shell,#trainingMain.enter-dashboard,nav.enter-dashboard{animation:none!important}}
