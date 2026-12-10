@@ -192,3 +192,17 @@ body.exercise-fullscreen .focus-screen.focus-short{padding-top:max(4px,env(safe-
 .motion-cue{color:var(--muted);font-size:11px;text-align:center;padding-bottom:3px}
 .focus-motion.motion-unavailable{grid-template-rows:minmax(0,1fr)}
 .motion-unavailable .motion-labels,.motion-unavailable .motion-cue{display:none}
+
+/* ForgeForm post-set review */
+.form-set-summary{display:grid;gap:12px;margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(20,22,25,.88)}
+.form-set-summary h3,.form-set-summary h4,.form-set-summary p{margin:0}
+.form-set-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.form-set-metric{display:grid;gap:6px;padding:12px;background:rgba(127,127,127,.09);border-radius:10px;min-width:0}
+.form-set-metric small{color:var(--muted);font-size:11px}
+.form-set-metric strong{font-size:22px;font-variant-numeric:tabular-nums}
+.form-review-note{font-size:13px;line-height:1.5}
+.form-rep-list{display:grid;gap:7px}
+.form-rep-row{width:100%;display:grid;gap:6px;text-align:left;padding:12px;min-height:54px}
+.form-rep-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.form-target-hit{color:#a4e0b9;font-size:12px}.form-target-review{color:#f0b678;font-size:12px}
+.form-rep-row small{color:var(--muted);line-height:1.4}
