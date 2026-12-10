@@ -2,6 +2,8 @@ name: Staging preview package
 on:
   push:
     branches: ['architecture/**']
+  pull_request:
+    branches: ['architecture/**']
   workflow_dispatch:
 permissions:
   contents: read
