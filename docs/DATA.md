@@ -21,3 +21,6 @@ Training goal changes affect new drafts and replacement exercises, not stored ro
 
 ## Weekly completion and rest-day picker
 Completion uses saved history in the current local Monday–Sunday week, scoped to the active plan. Unique workout names map to their scheduled slot; repeated sessions count once. Legacy history without plan ID counts only for the initial plan. Rest-day custom/library/copy choices append a recurring day with a unique name; source programs and existing history are not changed. Numeric log fields use text with numeric/decimal keyboards to support select-all; empty or malformed input preserves the last valid value. No storage migration.
+
+## Experimental ForgeForm movement families
+Squat exports retain schema v3; curl, press, raise, hinge and pushup use v4 with rangeTargetReps and exercise-specific 2D angle samples and rep metrics. No profile storage migration. Clips remain local. Acceptance requires node --test, camera/record/replay checks on iPhone, confidence-loss checks and exercise-specific range validation. Roll back by reverting the feature PR. Thresholds are provisional, not safety assessments.
