@@ -183,13 +183,13 @@ test('seven day schedule preserves original routine indices and rest days',()=>{
 
 
 test('goal targets preserve timed exercises and saved program values',()=>{
- const scope=vm.createContext({});vm.runInContext(read('src/workout-domain.js'),scope);vm.runInContext(read('src/training-goals.js'),scope);
+ const scope=vm.createContext({});vm.runInContext(read('src/domain-utils.js'),scope);vm.runInContext(read('src/workout-domain.js'),scope);vm.runInContext(read('src/training-goals.js'),scope);
  const e=['Bench press',25,10,'8–12',3],timed=['Plank',0,30,'30 sec',3];
  assert.equal(scope.goalRepTarget(e,'strength'),5);assert.equal(scope.goalRepTarget(e,'muscle'),10);assert.equal(scope.goalRepTarget(e,'endurance'),16);assert.equal(scope.goalRepTarget(timed,'strength'),30);assert.equal(scope.goalRepTarget(e,'program'),10);
- const h={exercises:[{name:'Bench press',sets:[{w:35,r:15,c:true}]}]};
+ const h={exercises:[{name:'Bench press',sets:[{w:35,r:15,c:true,rir:2}]}]};
  assert.equal(scope.buildWorkoutDraft(scope.goalDraftExercises([e],'strength'),h,false,'strength')[0][0].r,5);
  assert.equal(scope.buildWorkoutDraft(scope.goalDraftExercises([e],'strength'),h,false,'strength')[0][0].w,35);
- assert.equal(scope.buildWorkoutDraft([e],h,true)[0][0].r,15);assert.equal(e[2],10);
+ assert.equal(scope.buildWorkoutDraft([e],h,true)[0][0].r,15);assert.equal(scope.buildWorkoutDraft([e],h,true)[0][0].rir,2);assert.equal(e[2],10);
 });
 test('squat phase state machine distinguishes squat, hinge and tracking loss',()=>{
  const source=read('src/form-coach.js');const scope=vm.createContext({});vm.runInContext(source.slice(source.indexOf('function newSquatState()'),source.indexOf('let squatState=newSquatState()')),scope);
