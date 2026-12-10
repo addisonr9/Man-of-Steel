@@ -11,6 +11,36 @@ function summarizeFormSet(analysis){
  const rows=reps.map((r,i)=>({rep:i+1,start:r.startSeconds,end:r.endSeconds,seconds:r.durationSeconds,angle:r.peakAngle??r.minHipAngle??r.minElbowAngle??r.minKneeAngle,target:(range?r.rangeTargetReached:r.depthTargetReached)===true,observation:mode==='curl'&&r.maxUpperArmDrift>25?'Upper-arm movement':mode==='hinge'&&r.maxKneeFlexion>45?'Increased knee bend':mode==='pushup'&&r.maxBodyDeviation>20?'Body alignment changed':isShoulderMode(mode)&&r.maxTorsoLean>20?'Torso tilt':null}));
  return {mode,range,count:rows.length,reached,mean:durations.length?durations.reduce((a,b)=>a+b,0)/durations.length:null,coverage:samples.length?valid/samples.length:null,valid,rows};
 }
+// Store only bounded, explicitly saved aggregates in the active profile.
+const FORM_HISTORY_LIMIT=300;
+const FORM_MODE_NAMES={squat:'Squat',curl:'Bicep curl',press:'Shoulder press',raise:'Lateral raise',hinge:'Romanian deadlift',pushup:'Push-up'};
+function cleanFormHistory(value){
+ if(value===undefined)return [];
+ if(!Array.isArray(value)||value.length>FORM_HISTORY_LIMIT)throw Error('Invalid movement history');
+ const ids=new Set();
+ return value.map(r=>{
+ if(!r||typeof r.id!=='string'||!r.id||r.id.length>100||ids.has(r.id)||!Object.hasOwn(FORM_MODE_NAMES,r.mode)||typeof r.date!=='string'||!Number.isFinite(Date.parse(r.date))||r.version!==1||!Number.isInteger(r.count)||r.count<1||r.count>1200||!Number.isInteger(r.reached)||r.reached<0||r.reached>r.count||!(r.mean===null||Number.isFinite(r.mean)&&r.mean>0&&r.mean<=120)||!Number.isFinite(r.coverage)||r.coverage<0||r.coverage>1)throw Error('Invalid movement history entry');
+ ids.add(r.id);return {id:r.id,mode:r.mode,date:r.date,version:1,count:r.count,reached:r.reached,mean:r.mean,coverage:r.coverage};
+ });
+}
+function formHistoryEntry(analysis){
+ const m=summarizeFormSet(analysis);
+ if(!Object.hasOwn(FORM_MODE_NAMES,m.mode)||!m.count||!m.valid)return null;
+ return {id:analysis.createdAt+'|'+m.mode,mode:m.mode,date:analysis.createdAt,version:1,count:m.count,reached:m.reached,mean:m.mean,coverage:m.coverage};
+}
+function saveFormHistory(analysis){
+ const p=current(),entry=formHistoryEntry(analysis);
+ if(!p||!entry||analysis!==liveAnalysis)return 'No eligible current set.';
+ const old=p.data.formHistory;
+ try{
+ const rows=cleanFormHistory(old);
+ if(rows.some(r=>r.id===entry.id))return 'Already saved.';
+ if(rows.length>=FORM_HISTORY_LIMIT)return 'History is full. Export your profile backup before clearing movement history.';
+ p.data.formHistory=cleanFormHistory([...rows,entry]);
+ if(!save())throw Error('write failed');
+ return 'Saved to ForgeMetrics.';
+ }catch(e){if(old===undefined)delete p.data.formHistory;else p.data.formHistory=old;return 'Unable to save movement history.'}
+}
 function renderFormSet(review,v,analysis){
  const m=summarizeFormSet(analysis),node=(tag,cls,str)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(str!==undefined)e.textContent=str;return e};
  const section=node('section','form-set-summary'),head=node('h3','','Set analysis'),note=node('p','muted','Experimental 2D estimates · detected reps only · not a safety assessment');
@@ -36,6 +66,7 @@ function renderFormSet(review,v,analysis){
  b.onclick=()=>{if(!Number.isFinite(v.duration))return;stopAt=Math.min(v.duration,r.end);v.currentTime=Math.min(v.duration,Math.max(0,r.start));v.play().catch(()=>{stopAt=null})};
  list.append(b)}
  section.append(list)}
+ if(formHistoryEntry(analysis)){const saveBtn=node('button','primary','Save to ForgeMetrics'),status=node('small','muted','Save only summary metrics to this profile; no video or landmarks.');saveBtn.type='button';status.setAttribute('role','status');saveBtn.onclick=()=>{const result=saveFormHistory(analysis);status.textContent=result;if(result==='Saved to ForgeMetrics.'||result==='Already saved.')saveBtn.disabled=true};section.append(saveBtn,status)}
  review.prepend(section);
 }
 function poseUI(){const e=id=>document.getElementById(id);if(!e('poseStart'))return;e('poseStart').disabled=!coachStream||poseBusy||!!clipRec||!supportsPose();e('poseStart').textContent=poseBusy?'Loading model…':poseOn?'Stop tracking':'Enable tracking';e('poseReset').disabled=!poseOn||!!clipRec;e('poseStatus').textContent=!supportsPose()?'Camera preview and recording only.':poseLabel;e('poseReps').textContent=poseCount;e('poseAngle').textContent=poseAngle===null?'—':Math.round(poseAngle)+'°';e('clipStart').disabled=!coachStream||!!clipRec||typeof MediaRecorder==='undefined';e('clipStop').disabled=!clipRec;e('clipStatus').textContent=clipLabel;const indicator=e('recordIndicator');if(indicator){const recording=clipRec?.state==='recording';indicator.textContent=recording?'● RECORDING · temporary clip': 'Not recording';indicator.style.color=recording?'#ff8989':'var(--mint)'}syncLiveControls();const review=e('clipReview');if(clipUrl&&review.dataset.url!==clipUrl){review.replaceChildren();const v=document.createElement('video');v.controls=true;v.playsInline=true;v.src=clipUrl;const a=document.createElement('a');a.href=clipUrl;a.download='man-of-steel-clip.'+(clipMime.includes('mp4')?'mp4':'webm');a.textContent='Save clip to device';review.append(v,a);if(liveAnalysis){const captured=liveAnalysis;setupReplay(review,v,captured);renderFormSet(review,v,captured);const exportBtn=document.createElement('button');exportBtn.type='button';exportBtn.textContent='Export pose analysis JSON';exportBtn.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(captured)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='forgeform-'+captured.exercise+'-pose.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),10000)};review.append(exportBtn)}review.dataset.url=clipUrl}else if(!clipUrl){review.replaceChildren();delete review.dataset.url}}
