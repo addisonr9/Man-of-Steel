@@ -177,3 +177,6 @@ test('profile settings have one header avatar and collapsed sections in preferre
  assert.match(app,/details\.open=opened\.has\(name\);/);
  const appearance=app.indexOf('<h2>Appearance</h2>',app.indexOf('<h2>Manage profile</h2>'));assert.ok(appearance>=0);assert.ok(app.indexOf('${releaseHistory()}${musicSettings()}',appearance)>appearance);
 });
+
+test('equipment inventory is optional, bounded and ranks substitutions',()=>{const scope=vm.createContext({});vm.runInContext(read('src/workout-domain.js'),scope);assert.equal(scope.cleanEquipment(undefined),null);assert.deepEqual(JSON.parse(JSON.stringify(scope.cleanEquipment(['dumbbells','bogus','dumbbells']))),['dumbbells']);const a=scope.exerciseAlternatives('Bench press',[]);assert.equal(a[0][0],'Push-up');assert.equal(scope.replacementTuple(a[0],4)[1],0);assert.equal(scope.replacementTuple(a[0],4)[4],4);});
+test('seven day schedule preserves original routine indices and rest days',()=>{const scope=vm.createContext({});vm.runInContext(read('src/workout-domain.js'),scope);const r=[{day:'Thu'},{day:'Mon'},{day:'Mon'},{day:'Day 1'}];const slots=JSON.parse(JSON.stringify(scope.weekSlots(r)));assert.equal(slots.length,7);assert.deepEqual(slots[0].indices,[1,2]);assert.deepEqual(slots[3].indices,[0]);assert.deepEqual(slots[2].indices,[]);});
