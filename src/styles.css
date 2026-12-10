@@ -192,3 +192,8 @@ body.exercise-fullscreen .focus-screen.focus-short{padding-top:max(4px,env(safe-
 .motion-cue{color:var(--muted);font-size:11px;text-align:center;padding-bottom:3px}
 .focus-motion.motion-unavailable{grid-template-rows:minmax(0,1fr)}
 .motion-unavailable .motion-labels,.motion-unavailable .motion-cue{display:none}
+
+/* Forge Motion rollout: lower framing for floor exercises; retain approved standing framing. */
+.focus-motion.motion-floor .focus-photo{transform:translate(-50%,-66%);width:min(100cqw,160cqh)}
+.focus-motion .motion-cue{max-width:100%;overflow-wrap:anywhere;line-height:1.25}
+.focus-motion .motion-labels{align-self:center}
