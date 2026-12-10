@@ -197,3 +197,5 @@ test('squat phase state machine distinguishes squat, hinge and tracking loss',()
  const run=(drop,loss=false)=>{const state=scope.newSquatState();const g={...standing,hipY:.4+drop,torsoLean:35};let result=null;for(const [t,a,p] of [[0,170,standing],[.25,170,standing],[.4,140,g],[.8,100,g],[1.1,140,g],[1.4,170,standing],[1.65,170,standing]]){result=scope.stepSquat(state,loss&&t===.8?null:a,p,t)||result}return result};
  assert.equal(run(.12).depthTargetReached,true);assert.equal(run(0),null);assert.equal(run(.12,true),null);
 });
+
+test('focus mode uses edge-to-edge charcoal safe areas without blocking zoom',()=>{const html=read('index.html'),css=read('src/styles.css');assert.match(html,/initial-scale=1,viewport-fit=cover/);assert.match(html,/black-translucent/);assert.doesNotMatch(html,/user-scalable=no/);assert.match(css,/body\.exercise-fullscreen\{background:var\(--bg\)!important\}/);assert.match(css,/body\.exercise-fullscreen #profileBackdrop\{visibility:hidden\}/);assert.match(css,/body\.exercise-fullscreen \.focus-screen\{[^}]*env\(safe-area-inset-top\)/);});
