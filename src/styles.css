@@ -9,3 +9,36 @@ body{padding-top:env(safe-area-inset-top)}#launch{position:fixed;inset:0;z-index
 .page-header{margin-bottom:12px}.page-header .brand{letter-spacing:.18em;font-size:11px}.page-header h1{margin:5px 0 3px;font-size:clamp(28px,7vw,38px);line-height:1.1}.page-header .version-label{font-size:11px}
 
 .guide-slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.guide-slides figure{flex:0 0 100%;margin:0;scroll-snap-align:start}.guide-slides img{display:block;width:100%;max-height:55dvh;object-fit:contain;background:#151311;border-radius:12px}.guide-slides figcaption{padding:8px 0}.guide-position-buttons{display:flex;gap:6px;margin:8px 0}.guide-position-buttons button{flex:1;min-height:44px}.guide-positions{margin:12px 0}
+
+/* Minimalist Ember design system — v5 staging preview */
+:root{--bg:#0c0d0f;--panel:#181a1e;--line:#303238;--mint:#ee945b;--muted:#a0a2a8;--glow:#ee945b;--success:#a4e0b9}
+body{background:var(--bg);color:#f5f5f5;font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body::before,body::after,#entry::before{display:none}
+main{max-width:680px;padding:20px 18px calc(104px + env(safe-area-inset-bottom))}
+.page-header{display:flex;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.page-header .brand{display:flex;align-items:center;gap:8px;font-size:16px;letter-spacing:.12em;color:#f5f5f5}
+.page-header .brand img{width:28px;height:28px;display:block}
+.page-header h1{margin-left:auto;font-size:13px;font-weight:500;color:var(--muted)}
+.page-header .version-label{display:none}
+h1,h2,h3{letter-spacing:-.025em}h2{font-size:21px;line-height:1.25;margin:23px 0 12px}h3{font-size:16px;line-height:1.35}
+.card{background:var(--panel);border:0;border-radius:14px;padding:16px;margin:12px 0;backdrop-filter:none;box-shadow:none}
+body.has-photo .card{background:#181a1eea}
+button,input,select,textarea{background:#24262a;border:1px solid transparent;border-radius:9px;color:#f5f5f5}
+button{min-height:44px}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+button.active,.primary{background:var(--mint);color:#16110e;font-weight:700}button.checked{background:var(--success);color:#10251a}
+button:disabled{opacity:.48}progress{height:5px;accent-color:var(--mint)}
+nav{background:#101113;border-top:1px solid #282a2e;gap:0;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+nav button{background:transparent;font-size:10px;color:#a0a2a8;min-height:54px;border:0;gap:3px}
+nav button.active{background:transparent;color:var(--mint);box-shadow:none}
+nav button svg{width:23px;height:23px}nav button:focus-visible{outline-offset:-2px}
+.profile-strip{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}.profile-strip button{background:none;color:var(--muted);font-size:12px;padding:4px 0;min-height:36px}.profile-strip button:first-child{color:#d3d4d6}
+.home-intro{margin:22px 0 18px}.home-intro h2{font-size:30px;margin:4px 0;letter-spacing:-.045em}.home-next{padding:20px}.home-next h2{font-size:25px;margin:6px 0}.home-next .primary{margin:8px 0 0}.kicker{font-size:10px;letter-spacing:.11em;color:var(--mint);font-weight:700}
+.home-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 20px}.home-stats strong{display:block;font-size:27px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.home-stats small{font-size:12px}.home-week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:16px 0 24px}.home-day{display:grid;justify-items:center;gap:8px}.home-day span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#24262a;color:#a0a2a8}.home-day span.done{background:var(--success);color:#10251a;font-weight:700}
+.text-action{background:transparent;color:var(--mint);font-size:13px;padding:6px}.home-links{display:grid;gap:0;border-top:1px solid var(--line)}.home-links button{text-align:left;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:12px 0}
+[data-screen=Workout] .exercise-card{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:18px 0;margin:0}.exercise-title{color:#f5f5f5;text-decoration:none;font-size:17px;min-height:44px}.tag{color:var(--muted)}.set{gap:8px;grid-template-columns:26px minmax(0,1fr) minmax(0,1fr) 44px}.set input{background:#202226;border:0;border-radius:7px;padding:11px 5px}.set button:not(.checked){background:#24262a;color:#bfc1c4}.set button.checked{background:var(--success)}
+.workout-options,.exercise-advice,.effort-details{margin:8px 0 12px;color:var(--muted);font-size:13px}.workout-options summary,.exercise-advice summary,.effort-details summary{padding:10px 0;min-height:40px}.exercise-advice summary{color:var(--mint)}.effort-details .rir-row{margin:8px 0 8px 28px}.effort-details .rir-row small{max-width:58%}.progression-tip{background:#17251f;border-color:var(--success);color:#e0eee4}.days{display:flex;overflow-x:auto;gap:6px;padding:3px 0 8px}.days button{flex:1 0 75px;max-width:160px;font-size:12px}.days button.active{background:#32251d;color:#ffbb91}
+#exerciseGuide{background:#181a1e;color:#f5f5f5;border-color:#303238}#exerciseGuide svg,.guide-slides img{background:#101113}.guide-slides img{border-radius:10px}
+.entry-profile{background:var(--panel);border:1px solid var(--line)}.entry-logo{border-radius:18px}.entry-note{color:var(--muted)}
+#launch{background:#0c0d0f;animation:none!important}#launch img{width:92px;height:92px;filter:none}#launch strong{font-size:26px;letter-spacing:.13em;text-shadow:none}#launch small{color:var(--muted);text-shadow:none}.forge-flames,.forge-embers,#forgeFire{display:none!important}
+.music-card{border:0}.music-launch{background:var(--mint);color:#16110e}.report-stats div{background:#202226}.pr-toast{background:#18251e}.record-list .line{border-color:var(--line)}footer{font-size:11px;color:var(--muted)}.danger-button{background:#321d22;color:#ffb4b4;border-color:#74434a}#updateNotice{background:#181a1e;border-color:var(--mint)}
+@media(max-width:360px){main{padding-left:12px;padding-right:12px}.home-day span{width:28px;height:28px}.home-stats strong{font-size:24px}.set{gap:5px}}
