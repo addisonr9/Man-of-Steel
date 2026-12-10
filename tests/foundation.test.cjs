@@ -129,3 +129,17 @@ test('page titles match navigation including ForgeForm',()=>{for(const t of ['Wo
 
 test('schema tagging preserves every profile field and rejects future versions',()=>{const p={...defaults(),extra:'keep',items:[{...defaults().items[0],measurements:{weightLb:185},plans:[{id:'a'}]}]};assert.deepEqual(json(ctx.versionProfileEnvelope(p)),{...p,schemaVersion:1});assert.throws(()=>ctx.versionProfileEnvelope({...p,schemaVersion:2}));});
 test('a future version written by another tab is not overwritten',()=>{const store=memoryStorage({current:JSON.stringify(defaults())}),adapter=ctx.createProfileStorage(()=>store,'current','old');adapter.load(defaults());const future=JSON.stringify({...defaults(),schemaVersion:2});store.setItem('current',future);assert.throws(()=>adapter.write(defaults()));assert.equal(store.getItem('current'),future);});
+
+
+test('workout focus shows full exercise poster without position controls',()=>{
+  const app=read('src/app.js');
+  const fn=app.split('\n').find(line=>line.startsWith('function focusPhoto('));
+  const scope=vm.createContext({guidePhotosFor:()=>['bench-press',['Start','Bottom','Finish']],guideFor:()=>null,esc:s=>s});
+  vm.runInContext(fn,scope);
+  const html=scope.focusPhoto('Bench press');
+  assert.match(html,/bench-press-sheet\.jpg/);
+  assert.doesNotMatch(html,/data-focus-image|focus-photo-tabs|bench-press-1\.jpg/);
+  assert.match(html,/Start, Bottom, Finish/);
+  scope.guidePhotosFor=()=>null;
+  assert.match(scope.focusPhoto('Unknown'),/No illustration yet/);
+});
