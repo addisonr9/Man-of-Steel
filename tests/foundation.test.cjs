@@ -164,3 +164,9 @@ test('compact header retains accessible page title and a single profile control'
  assert.doesNotMatch(app,/<div class="profile-strip">/);
  assert.match(css,/\.header-screen-title\{[^}]*clip-path:inset\(50%\)/);
 });
+
+test('profile avatars accept only bounded JPEG data or approved presets',()=>{
+ const app=read('src/app.js');const scope=vm.createContext({});vm.runInContext(app.split('\n').find(l=>l.startsWith('function cleanAvatar(')),scope);
+ assert.equal(scope.cleanAvatar('flame'),'flame');assert.equal(scope.cleanAvatar('https://example.com/photo.jpg'),null);assert.equal(scope.cleanAvatar('data:image/svg+xml;base64,AAAA'),null);assert.equal(scope.cleanAvatar('data:image/jpeg;base64,AAAA'),'data:image/jpeg;base64,AAAA');assert.equal(scope.cleanAvatar('data:image/jpeg;base64,'+'A'.repeat(100000)),null);assert.equal(scope.cleanAvatar(undefined),null);
+ assert.match(app,/avatar:cleanAvatar\(x.avatar\)/);assert.match(app,/avatar:cleanAvatar\(p.avatar\)/);
+});
