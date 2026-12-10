@@ -32,7 +32,7 @@ const CURL_CONFIG={extended:150,depart:140,flexed:105,target:65};
 let curlState=newAngleCycle(),curlSide=null,curlBaseline=null;
 function resetCurl(){curlState=newAngleCycle();curlSide=null;curlBaseline=null;bodySide=null}
 // Shoulder modes share the angle-cycle detector using inverted angles (180 minus measured angle).
-const SHOULDER_MODES={press:{extended:105,depart:85,flexed:45,target:20},raise:{extended:155,depart:140,flexed:115,target:95}};
+const SHOULDER_MODES={press:{extended:95,depart:85,flexed:45,target:20},raise:{extended:155,depart:140,flexed:115,target:95}};
 function isShoulderMode(mode){return mode==='press'||mode==='raise'}
 function isRangeMode(mode){return mode==='curl'||isShoulderMode(mode)||isBodyMode(mode)}
 function angleName(mode){return mode==='hinge'?'hip':mode==='raise'?'arm elevation':isRangeMode(mode)?'elbow':'knee'}
