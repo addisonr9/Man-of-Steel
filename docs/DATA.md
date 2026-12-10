@@ -12,3 +12,6 @@ Successful writes add schemaVersion: 1 to the envelope while retaining every exi
 
 ## Optional profile avatar
 `avatar` is absent/null for initials, one of six approved preset identifiers, or a bounded local JPEG data URL (100,000 characters maximum). Personal photos are center-cropped to 192×192. Included in profile backups and validated on import; older backups remain compatible. No new storage keys or schema migration.
+
+## Equipment and weekly training (initial implementation)
+Optional `equipment` is null/unconfigured or an array of approved equipment identifiers. Included in profile backups. Calendar maps existing routine indices without reordering; adding a rest-day workout appends a recurring routine day. Permanent swaps replace only an exercise with no completed sets and reset its own draft rows to zero starting weight. Existing history is not rewritten. Session-only substitutions and one-off rest-day workouts require separate session data modeling and are not part of this change.
