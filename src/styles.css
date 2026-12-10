@@ -176,3 +176,5 @@ html:has(body.exercise-fullscreen),body.exercise-fullscreen{background:var(--bg)
 body.exercise-fullscreen #profileBackdrop{visibility:hidden}
 body.exercise-fullscreen .focus-screen{background:var(--bg);padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
 body.exercise-fullscreen .focus-screen.focus-short{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:max(4px,env(safe-area-inset-bottom))}
+
+.focus-screen .log-grid input{font-size:16px}.focus-screen.focus-short{overflow-y:auto;touch-action:pan-y pinch-zoom}.focus-screen.focus-short .focus-art{flex:0 0 0;min-height:0}.focus-quick-actions{display:flex;align-items:center;gap:10px}.focus-quick-actions button{white-space:nowrap;touch-action:manipulation}
