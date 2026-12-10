@@ -251,3 +251,13 @@ test('body modes distinguish complete repetitions, partial range, and invalid po
  assert.equal(run('pushup',[170,170,130,110,130,170,170])[0].rangeTargetReached,false);
  const st=scope.newAngleCycle();for(let i=0;i<7;i++)assert.equal(scope.stepBodyCycle(st,{angle:[170,170,130,85,130,170,170][i],horizontal:false,posture:0,knee:170},i*.25,'pushup'),null);
 });
+
+test('post-set summaries expose measured coverage, target counts and missing data without invented scores',()=>{
+ const s=read('src/form-coach.js'),scope=vm.createContext({});
+ vm.runInContext(s.slice(s.indexOf('function newAngleCycle()'),s.indexOf('function supportsPose()')),scope);
+ vm.runInContext(s.slice(s.indexOf('function reviewAngle('),s.indexOf('function renderFormSet(')),scope);
+ const result=scope.summarizeFormSet({exercise:'curl',samples:[{elbowAngle:90},{elbowAngle:null}],repEvents:[{durationSeconds:2,minElbowAngle:60,rangeTargetReached:true},{durationSeconds:4,minElbowAngle:95,rangeTargetReached:false,maxUpperArmDrift:30}]});
+ assert.equal(result.count,2);assert.equal(result.reached,1);assert.equal(result.mean,3);assert.equal(result.coverage,.5);assert.equal(result.rows[1].observation,'Upper-arm movement');
+ const empty=scope.summarizeFormSet({exercise:'squat',samples:[],repEvents:[]});assert.equal(empty.coverage,null);assert.equal(empty.mean,null);
+ assert.equal(scope.reviewAngle('hinge',{hipAngle:100,elbowAngle:90}),100);assert.equal(scope.reviewAngle('raise',{armElevation:85}),85);
+});
