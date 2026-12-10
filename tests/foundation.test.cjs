@@ -180,3 +180,9 @@ test('profile settings have one header avatar and collapsed sections in preferre
 
 test('equipment inventory is optional, bounded and ranks substitutions',()=>{const scope=vm.createContext({});vm.runInContext(read('src/workout-domain.js'),scope);assert.equal(scope.cleanEquipment(undefined),null);assert.deepEqual(JSON.parse(JSON.stringify(scope.cleanEquipment(['dumbbells','bogus','dumbbells']))),['dumbbells']);const a=scope.exerciseAlternatives('Bench press',[]);assert.equal(a[0][0],'Push-up');assert.equal(scope.replacementTuple(a[0],4)[1],0);assert.equal(scope.replacementTuple(a[0],4)[4],4);});
 test('seven day schedule preserves original routine indices and rest days',()=>{const scope=vm.createContext({});vm.runInContext(read('src/workout-domain.js'),scope);const r=[{day:'Thu'},{day:'Mon'},{day:'Mon'},{day:'Day 1'}];const slots=JSON.parse(JSON.stringify(scope.weekSlots(r)));assert.equal(slots.length,7);assert.deepEqual(slots[0].indices,[1,2]);assert.deepEqual(slots[3].indices,[0]);assert.deepEqual(slots[2].indices,[]);});
+
+test('focus set pagination stays stable while keyboard changes visual viewport',()=>{
+ const source=read('src/app.js');const fn=source.split('\n').find(l=>l.startsWith('function focusPageSize('));const scope=vm.createContext({document:{documentElement:{clientHeight:760}},window:{innerHeight:760,visualViewport:{height:480}}});vm.runInContext(fn,scope);
+ assert.equal(scope.focusPageSize(),4);scope.window.visualViewport.height=760;assert.equal(scope.focusPageSize(),4);scope.document.documentElement.clientHeight=500;assert.equal(scope.focusPageSize(),2);
+ assert.match(read('src/styles.css'),/\.focus-screen \.log-grid input\{font-size:16px\}/);
+});
