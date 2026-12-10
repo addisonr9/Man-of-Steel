@@ -177,3 +177,15 @@ test('profile settings have one header avatar and collapsed sections in preferre
  assert.match(app,/details\.open=opened\.has\(name\);/);
  const appearance=app.indexOf('<h2>Appearance</h2>',app.indexOf('<h2>Manage profile</h2>'));assert.ok(appearance>=0);assert.ok(app.indexOf('${releaseHistory()}${musicSettings()}',appearance)>appearance);
 });
+
+
+test('library uses complete posters for all approved illustrated exercises',()=>{
+ const scope=vm.createContext({esc:s=>String(s)});vm.runInContext(read('src/exercise-library.js'),scope);
+ for(const name of ['Bench press','Dumbbell bench press','Shoulder press','Bicep curl','Goblet squat','Romanian deadlift','Split squat','Lateral raise','Bent-over row','Chest fly','Skull crusher']){
+  const html=scope.guidePhotoPanel(name);
+  assert.match(html,/-sheet\.jpg/);assert.doesNotMatch(html,/data-position|guide-slides|guide-position-buttons/);
+  assert.equal((html.match(/<img /g)||[]).length,1);
+ }
+ assert.equal(scope.guidePhotoPanel('Plank'),'');assert.ok(scope.guideFor('Plank'));
+ const source=read('src/exercise-library.js');assert.match(source,/guide-diagram-fallback/);assert.match(source,/fallback\.hidden=false/);
+});
