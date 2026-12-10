@@ -104,3 +104,22 @@ body.exercise-fullscreen #trainingMain{padding:0;max-width:none;position:static}
 .focus-short{gap:3px;padding-top:4px;padding-bottom:4px}.focus-short .focus-art{flex-basis:35px}.focus-short .focus-photo-tabs button{min-height:28px}.focus-short .focus-header button{min-height:32px}.focus-short .focus-screen .log-grid{margin:2px 0}
 @media(max-height:440px){.focus-screen .focus-art{display:none}.focus-screen .focus-page-indicator small{display:none}}
 @media(prefers-reduced-motion:no-preference){.focus-heading,.focus-visual{animation:focus-appear .16s ease-out}@keyframes focus-appear{from{opacity:.65}to{opacity:1}}}
+
+/* Focus gestures: follow the finger, slide out and reveal the next exercise. */
+.focus-screen{touch-action:pinch-zoom;--focus-drag:0px}
+.focus-pagination{display:flex;align-items:center;gap:5px;min-height:24px;color:var(--muted);font-size:11px}
+.focus-pagination i{width:6px;height:6px;border-radius:6px;background:#4b4e53;transition:width .18s,background .18s}
+.focus-pagination i.current{width:20px;background:var(--mint)}
+.focus-counter{font-variant-numeric:tabular-nums}
+.focus-screen.focus-dragging{transform:translate3d(var(--focus-drag),0,0);transition:none}
+.focus-screen.focus-snap-back{transform:translate3d(var(--focus-drag),0,0);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.focus-screen.focus-exit-next{animation:focus-out-left .15s ease-in both}
+.focus-screen.focus-exit-prev{animation:focus-out-right .15s ease-in both}
+.focus-screen.focus-slide-next{animation:focus-in-right .32s cubic-bezier(.18,.8,.2,1) both}
+.focus-screen.focus-slide-prev{animation:focus-in-left .32s cubic-bezier(.18,.8,.2,1) both}
+.focus-screen[class*="focus-slide-"] .focus-heading,.focus-screen[class*="focus-slide-"] .focus-visual{animation:none}
+@keyframes focus-out-left{from{transform:translate3d(var(--focus-exit-start),0,0);opacity:1}to{transform:translate3d(-100%,0,0);opacity:.8}}
+@keyframes focus-out-right{from{transform:translate3d(var(--focus-exit-start),0,0);opacity:1}to{transform:translate3d(100%,0,0);opacity:.8}}
+@keyframes focus-in-right{from{transform:translate3d(100%,0,0)}to{transform:translate3d(0,0,0)}}
+@keyframes focus-in-left{from{transform:translate3d(-100%,0,0)}to{transform:translate3d(0,0,0)}}
+@media(prefers-reduced-motion:reduce){.focus-screen.focus-dragging,.focus-screen.focus-snap-back,.focus-screen.focus-exit-next,.focus-screen.focus-exit-prev,.focus-screen.focus-slide-next,.focus-screen.focus-slide-prev{transform:none;transition:none;animation:none}}
