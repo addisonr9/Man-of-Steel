@@ -167,3 +167,6 @@ button[data-check]{touch-action:manipulation}
 .page-header .header-avatar{flex:none;margin-left:auto;touch-action:manipulation}
 
 .avatar-image{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}.entry-avatar,.header-avatar{overflow:hidden}.avatar-settings{display:grid;gap:12px}.avatar-preview{width:64px;height:64px;justify-self:center;font-size:26px}.avatar-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.avatar-options button{display:grid;justify-items:center;gap:5px;min-height:64px;padding:8px 3px;touch-action:manipulation}.avatar-options button[aria-pressed=true]{outline:2px solid var(--mint);outline-offset:-2px}.avatar-option-symbol{font-size:24px;line-height:1.3}.avatar-settings>small{color:var(--muted)}
+
+.focus-next-target{margin:0 0 .35rem;padding:.35rem .55rem;border-inline-start:2px solid #ee945b;color:#e8e4df;font-size:.8rem;line-height:1.25;overflow-wrap:anywhere}
+.focus-next-target b{display:inline;margin-inline-end:.25rem;color:#ffc29d}
