@@ -15,6 +15,7 @@ jobs:
           node-version: '22'
       - run: node --test
       - run: node scripts/build-staging.cjs
+      - run: node scripts/build-static.cjs production # validation only; never publish
       - run: |
           grep -q mos-preview-profiles-v1 staging-dist/src/app.js
           grep -q mos-preview- staging-dist/sw.js

@@ -13,6 +13,9 @@ All notable documented changes to Man of Steel Training are recorded here, newes
 ## Unreleased — v5.0 Architecture and Sustainability
 
 ### Changed
+- Resume unfinished workouts at the next unchecked set from Home.
+- Show the next progression target beside previous sets in Focus mode without changing logged values.
+- Package and validate exercise photos for both build modes and cache the guides for offline use.
 - Separate the HTML shell, CSS, application controller and startup script.
 - Extract shared validation and timer utilities, workout draft/session logic and analytics calculations into independent scripts.
 - Centralize profile persistence behind a storage adapter while retaining existing storage keys and payload compatibility.
