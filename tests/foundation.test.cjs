@@ -143,3 +143,14 @@ test('workout focus shows full exercise poster without position controls',()=>{
   scope.guidePhotosFor=()=>null;
   assert.match(scope.focusPhoto('Unknown'),/No illustration yet/);
 });
+
+
+test('home prioritizes weekly progress before the workout card',()=>{
+ const app=read('src/app.js');
+ const snapshot=app.indexOf('<section class="card home-snapshot">');
+ const workout=app.indexOf('<section class="card home-next">');
+ assert.ok(snapshot>=0 && workout>snapshot);
+});
+test('set completion controls opt out of double-tap zoom',()=>{
+ assert.match(read('src/styles.css'),/button\[data-check\]\s*\{\s*touch-action:\s*manipulation\s*\}/);
+});
