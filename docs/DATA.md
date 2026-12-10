@@ -24,3 +24,6 @@ Completion uses saved history in the current local Monday–Sunday week, scoped 
 
 ## Experimental ForgeForm movement families
 Squat exports retain schema v3; curl, press, raise, hinge and pushup use v4 with rangeTargetReps and exercise-specific 2D angle samples and rep metrics. No profile storage migration. Clips remain local. Acceptance requires node --test, camera/record/replay checks on iPhone, confidence-loss checks and exercise-specific range validation. Roll back by reverting the feature PR. Thresholds are provisional, not safety assessments.
+
+## Optional movement summaries
+Active profile data may contain formHistory (maximum 300 records). Explicit save stores only id, mode, date, algorithm version, detected count, target count, mean detected duration and valid-sample ratio. No clips or landmarks. Profile backups include this optional field and import validates it; older backups remain compatible. Clear history requires confirmation and leaves workout logs intact. No automatic deletion when full. Validate save, duplicate prevention, profile isolation, backup/import and deletion on device before release; revert feature PR to roll back UI and writers.
