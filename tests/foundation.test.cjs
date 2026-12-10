@@ -210,3 +210,23 @@ test('rest-day picker uses in-app forms and saved or preset library workouts',()
 test('all twenty-three exercise posters use complete sheets and new files exist',()=>{const scope=vm.createContext({esc:s=>String(s)});vm.runInContext(read('src/exercise-library.js'),scope);const names=['hammer curl','incline press','single-arm row','reverse fly','tricep extension','push-up','plank','glute bridge','calf raise','dead bug','sumo squat','reverse lunge',"farmer's carry"];for(const n of names){const p=scope.guidePhotosFor(n);assert.ok(p,n);const jpeg=fs.readFileSync(path.join(root,'src/exercise-images',p[0]+'-sheet.jpg'));assert.equal(jpeg[0],255);assert.equal(jpeg[1],216);assert.equal(jpeg[jpeg.length-2],255);assert.equal(jpeg[jpeg.length-1],217);}const all=vm.runInContext('Object.keys(GUIDE_PHOTOS)',scope);assert.equal(all.length,23);for(const n of all){assert.match(scope.guidePhotoPanel(n),/-sheet\.jpg/);assert.doesNotMatch(scope.guidePhotoPanel(n),/data-position|guide-slides/);assert.ok(scope.guideFor(n));}assert.equal(scope.guidePhotoPanel('Unknown exercise'),'');assert.ok(scope.guideFor('Sumo squat'));});
 
 test('Forge Motion pilot uses native labels only for reverse fly and keeps complete guidance artwork',()=>{const scope=vm.createContext({esc:s=>String(s)});vm.runInContext(read('src/exercise-library.js'),scope);vm.runInContext(read('src/app.js').split('\n').find(l=>l.startsWith('function focusPhoto(')),scope);const html=scope.focusPhoto('Reverse fly');assert.match(html,/focus-motion/);assert.match(html,/<span>Start<\/span><span>Raise<\/span><span>Finish<\/span>/);assert.match(html,/Neutral spine/);assert.doesNotMatch(scope.focusPhoto('Bench press'),/focus-motion/);assert.match(scope.guidePhotoPanel('Reverse fly'),/reverse-fly-sheet\.jpg/);assert.match(read('src/styles.css'),/mask-image:linear-gradient/);});
+
+test('curl cycle detector counts completed repetitions, rejects partial cycles and tracking loss',()=>{
+ const source=read('src/form-coach.js'),scope=vm.createContext({});
+ vm.runInContext(source.slice(source.indexOf('function newAngleCycle()'),source.indexOf('let curlState=')),scope);
+ const cfg=vm.runInContext('CURL_CONFIG',scope);
+ const sequence=[[0,170],[.25,170],[.4,130],[.8,55],[1.1,100],[1.4,170],[1.65,170]];
+ const run=seq=>{const st=scope.newAngleCycle();return seq.map(([t,a,d])=>scope.stepAngleCycle(st,a,d??0,t,cfg)).filter(Boolean)};
+ const reps=run(sequence);assert.equal(reps.length,1);assert.equal(reps[0].minElbowAngle,55);assert.equal(reps[0].rangeTargetReached,true);
+ assert.equal(run(sequence.map(([t,a])=>[t,a===55?90:a]))[0].rangeTargetReached,false);
+ assert.equal(run(sequence.map(([t,a])=>[t,a===55?120:a])).length,0);
+ assert.equal(run(sequence.map(([t,a])=>[t,t===.8?null:a])).length,0);
+ assert.equal(run(sequence.map(([t,a])=>[t>=.8?t+1:t,a])).length,0);
+ assert.equal(run(sequence.slice(0,5)).length,0);
+ assert.equal(run(sequence.map(([t,a])=>[t,a,t===.8?30:0]))[0].maxUpperArmDrift,30);
+});
+test('curl integration exposes exercise-specific UI and local replay metrics',()=>{
+ const coach=read('src/form-coach.js'),app=read('src/app.js');
+ assert.match(coach,/value="curl"/);assert.match(coach,/evaluateCurl\(p,v\)/);assert.match(coach,/minElbowAngle/);assert.match(coach,/rangeTargetReps/);
+ assert.match(app,/\['bench','squat','curl','preview'\]/);
+});
