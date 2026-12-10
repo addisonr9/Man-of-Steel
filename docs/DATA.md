@@ -18,3 +18,6 @@ Optional `equipment` is null/unconfigured or an array of approved equipment iden
 
 ## Goal targets and pose export
 Training goal changes affect new drafts and replacement exercises, not stored routines or existing drafts/history. Timed exercises keep their duration. Pose analysis JSON v3 adds phase and estimated torso/hip angle samples and per-rep hip displacement and torso lean; raw clips remain local. Detection thresholds are provisional and not clinically validated.
+
+## Weekly completion and rest-day picker
+Completion uses saved history in the current local Monday–Sunday week, scoped to the active plan. Unique workout names map to their scheduled slot; repeated sessions count once. Legacy history without plan ID counts only for the initial plan. Rest-day custom/library/copy choices append a recurring day with a unique name; source programs and existing history are not changed. Numeric log fields use text with numeric/decimal keyboards to support select-all; empty or malformed input preserves the last valid value. No storage migration.
