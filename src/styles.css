@@ -74,3 +74,38 @@ nav.enter-dashboard{animation:nav-arrive .24s ease-out both}
 @keyframes nav-arrive{from{opacity:0}to{opacity:1}}
 @media(max-height:600px){#entry{justify-content:flex-start;padding-top:24px}.entry-brand{margin-bottom:24px}}
 @media(prefers-reduced-motion:reduce){.entry-shell,#entry.entry-leaving .entry-shell,#trainingMain.enter-dashboard,nav.enter-dashboard{animation:none!important}}
+
+/* Cinematic Forge access sequence: two mechanical panels, no layout changes. */
+.forge-doors{position:fixed;inset:0;z-index:12000;overflow:hidden;isolation:isolate;pointer-events:auto;touch-action:none;--door-ease:cubic-bezier(.65,.05,.22,1);background:transparent}
+.forge-door{position:absolute;top:0;bottom:0;width:50.2%;background:linear-gradient(110deg,#181a1e 0%,#101113 55%,#202226 100%);will-change:transform;overflow:hidden;box-shadow:inset 0 0 0 1px #34363a}
+.forge-door.left{left:0;border-right:2px solid #ee945b;transform:translateX(-101%);animation:forge-close-left .52s var(--door-ease) forwards}
+.forge-door.right{right:0;border-left:2px solid #ee945b;transform:translateX(101%);animation:forge-close-right .52s var(--door-ease) forwards}
+.forge-door:before{content:'';position:absolute;inset:0;background:linear-gradient(145deg,transparent 0 27%,#32343a 27% 27.25%,transparent 27.25% 72%,#32343a 72% 72.25%,transparent 72.25%)}
+.forge-door i{position:absolute;width:52%;height:2px;background:linear-gradient(90deg,transparent,#ee945b);opacity:.6;right:0;top:30%;transform:skewY(-22deg)}
+.forge-door i+i{top:70%;transform:skewY(22deg);opacity:.3}
+.forge-door.right i{right:auto;left:0;transform:skewY(22deg);background:linear-gradient(90deg,#ee945b,transparent)}
+.forge-door.right i+i{transform:skewY(-22deg)}
+.forge-door-mark{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;opacity:0;animation:forge-mark-in .28s ease-out .38s forwards}
+.forge-door-mark img{width:78px;height:78px;filter:drop-shadow(0 0 15px #ee945b44);animation:forge-logo-slide .38s cubic-bezier(.2,.8,.2,1) .38s both}
+.forge-door-mark span{font-size:12px;letter-spacing:.24em;font-weight:650;color:#f5f5f5}
+.forge-door-track{width:84px;height:2px;background:#34363a;overflow:hidden}
+.forge-door-track i{display:block;width:45%;height:100%;background:#ee945b;animation:forge-scan .65s ease-in-out infinite}
+.forge-doors-initial .forge-door{animation:none;transform:translateX(0)}
+.forge-doors-initial .forge-door-mark{animation-delay:.04s}
+.forge-doors-initial .forge-door-mark img{animation-delay:.04s}
+.forge-doors-opening .forge-door.left{animation:forge-open-left .8s var(--door-ease) both}
+.forge-doors-opening .forge-door.right{animation:forge-open-right .8s var(--door-ease) both}
+.forge-doors-opening .forge-door-mark{animation:forge-mark-out .28s ease-in both}
+@keyframes forge-close-left{from{transform:translateX(-101%)}to{transform:translateX(0)}}
+@keyframes forge-close-right{from{transform:translateX(101%)}to{transform:translateX(0)}}
+@keyframes forge-open-left{from{transform:translateX(0)}to{transform:translateX(-103%)}}
+@keyframes forge-open-right{from{transform:translateX(0)}to{transform:translateX(103%)}}
+@keyframes forge-mark-in{from{opacity:0}to{opacity:1}}
+@keyframes forge-mark-out{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.92)}}
+@keyframes forge-logo-slide{from{transform:translateY(22px) scale(.9)}to{transform:translateY(0) scale(1)}}
+@keyframes forge-scan{from{transform:translateX(-110%)}to{transform:translateX(330%)}}
+.entry-shell{animation:entry-arrive .45s cubic-bezier(.2,.8,.2,1) both}
+.entry-profile{animation:forge-profile-slide .48s cubic-bezier(.2,.8,.2,1) both}
+.entry-profile:nth-child(2){animation-delay:.065s}.entry-profile:nth-child(3){animation-delay:.13s}.entry-profile:nth-child(4){animation-delay:.195s}.entry-profile:nth-child(n+5){animation-delay:.24s}
+@keyframes forge-profile-slide{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.forge-doors{display:none!important}.entry-profile,.entry-shell{animation:none!important}}
