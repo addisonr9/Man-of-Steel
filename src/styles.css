@@ -165,3 +165,5 @@ button[data-check]{touch-action:manipulation}
 .page-header{flex-wrap:nowrap;justify-content:space-between;margin-bottom:10px}
 .page-header .header-screen-title{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .page-header .header-avatar{flex:none;margin-left:auto;touch-action:manipulation}
+
+.avatar-image{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}.entry-avatar,.header-avatar{overflow:hidden}.avatar-settings{display:grid;gap:12px}.avatar-preview{width:64px;height:64px;justify-self:center;font-size:26px}.avatar-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.avatar-options button{display:grid;justify-items:center;gap:5px;min-height:64px;padding:8px 3px;touch-action:manipulation}.avatar-options button[aria-pressed=true]{outline:2px solid var(--mint);outline-offset:-2px}.avatar-option-symbol{font-size:24px;line-height:1.3}.avatar-settings>small{color:var(--muted)}

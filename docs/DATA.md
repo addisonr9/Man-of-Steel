@@ -9,3 +9,6 @@ The storage adapter now rejects unreadable or unsupported-version current data w
 
 ## v5 additive schema
 Successful writes add schemaVersion: 1 to the envelope while retaining every existing field. Unversioned payloads remain readable. Unknown versions are rejected on load and rechecked before write. No keys are renamed. This is not a full concurrency or recovery system: same-version multi-tab edits can still conflict. Back up before upgrades and verify recovery on device.
+
+## Optional profile avatar
+`avatar` is absent/null for initials, one of six approved preset identifiers, or a bounded local JPEG data URL (100,000 characters maximum). Personal photos are center-cropped to 192×192. Included in profile backups and validated on import; older backups remain compatible. No new storage keys or schema migration.
