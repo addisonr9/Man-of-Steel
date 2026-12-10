@@ -180,3 +180,20 @@ test('profile settings have one header avatar and collapsed sections in preferre
 
 test('equipment inventory is optional, bounded and ranks substitutions',()=>{const scope=vm.createContext({});vm.runInContext(read('src/workout-domain.js'),scope);assert.equal(scope.cleanEquipment(undefined),null);assert.deepEqual(JSON.parse(JSON.stringify(scope.cleanEquipment(['dumbbells','bogus','dumbbells']))),['dumbbells']);const a=scope.exerciseAlternatives('Bench press',[]);assert.equal(a[0][0],'Push-up');assert.equal(scope.replacementTuple(a[0],4)[1],0);assert.equal(scope.replacementTuple(a[0],4)[4],4);});
 test('seven day schedule preserves original routine indices and rest days',()=>{const scope=vm.createContext({});vm.runInContext(read('src/workout-domain.js'),scope);const r=[{day:'Thu'},{day:'Mon'},{day:'Mon'},{day:'Day 1'}];const slots=JSON.parse(JSON.stringify(scope.weekSlots(r)));assert.equal(slots.length,7);assert.deepEqual(slots[0].indices,[1,2]);assert.deepEqual(slots[3].indices,[0]);assert.deepEqual(slots[2].indices,[]);});
+
+
+test('goal targets preserve timed exercises and saved program values',()=>{
+ const scope=vm.createContext({});vm.runInContext(read('src/domain-utils.js'),scope);vm.runInContext(read('src/workout-domain.js'),scope);vm.runInContext(read('src/training-goals.js'),scope);
+ const e=['Bench press',25,10,'8–12',3],timed=['Plank',0,30,'30 sec',3];
+ assert.equal(scope.goalRepTarget(e,'strength'),5);assert.equal(scope.goalRepTarget(e,'muscle'),10);assert.equal(scope.goalRepTarget(e,'endurance'),16);assert.equal(scope.goalRepTarget(timed,'strength'),30);assert.equal(scope.goalRepTarget(e,'program'),10);
+ const h={exercises:[{name:'Bench press',sets:[{w:35,r:15,c:true,rir:2}]}]};
+ assert.equal(scope.buildWorkoutDraft(scope.goalDraftExercises([e],'strength'),h,false,'strength')[0][0].r,5);
+ assert.equal(scope.buildWorkoutDraft(scope.goalDraftExercises([e],'strength'),h,false,'strength')[0][0].w,35);
+ assert.equal(scope.buildWorkoutDraft([e],h,true)[0][0].r,15);assert.equal(scope.buildWorkoutDraft([e],h,true)[0][0].rir,2);assert.equal(e[2],10);
+});
+test('squat phase state machine distinguishes squat, hinge and tracking loss',()=>{
+ const source=read('src/form-coach.js');const scope=vm.createContext({});vm.runInContext(source.slice(source.indexOf('function newSquatState()'),source.indexOf('let squatState=newSquatState()')),scope);
+ const standing={torsoLean:5,hipY:.4,ankleY:.9,torsoScale:.25,ankleX:.5};
+ const run=(drop,loss=false)=>{const state=scope.newSquatState();const g={...standing,hipY:.4+drop,torsoLean:35};let result=null;for(const [t,a,p] of [[0,170,standing],[.25,170,standing],[.4,140,g],[.8,100,g],[1.1,140,g],[1.4,170,standing],[1.65,170,standing]]){result=scope.stepSquat(state,loss&&t===.8?null:a,p,t)||result}return result};
+ assert.equal(run(.12).depthTargetReached,true);assert.equal(run(0),null);assert.equal(run(.12,true),null);
+});

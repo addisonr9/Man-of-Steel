@@ -15,3 +15,6 @@ Successful writes add schemaVersion: 1 to the envelope while retaining every exi
 
 ## Equipment and weekly training (initial implementation)
 Optional `equipment` is null/unconfigured or an array of approved equipment identifiers. Included in profile backups. Calendar maps existing routine indices without reordering; adding a rest-day workout appends a recurring routine day. Permanent swaps replace only an exercise with no completed sets and reset its own draft rows to zero starting weight. Existing history is not rewritten. Session-only substitutions and one-off rest-day workouts require separate session data modeling and are not part of this change.
+
+## Goal targets and pose export
+Training goal changes affect new drafts and replacement exercises, not stored routines or existing drafts/history. Timed exercises keep their duration. Pose analysis JSON v3 adds phase and estimated torso/hip angle samples and per-rep hip displacement and torso lean; raw clips remain local. Detection thresholds are provisional and not clinically validated.
