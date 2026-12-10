@@ -193,6 +193,19 @@ body.exercise-fullscreen .focus-screen.focus-short{padding-top:max(4px,env(safe-
 .focus-motion.motion-unavailable{grid-template-rows:minmax(0,1fr)}
 .motion-unavailable .motion-labels,.motion-unavailable .motion-cue{display:none}
 
+/* Forge Motion rollout: lower framing for floor exercises; retain approved standing framing. */
+.focus-motion.motion-floor .focus-photo{transform:translate(-50%,-66%);width:min(100cqw,160cqh)}
+.focus-motion .motion-cue{max-width:100%;overflow-wrap:anywhere;line-height:1.25}
+.focus-motion .motion-labels{align-self:center}
+
+/* Phase 2 sheets have varied aspect ratios: preserve natural proportions and all content for stacked/single panels. */
+.focus-motion.motion-square .focus-photo{width:min(100cqw,125cqh);aspect-ratio:auto;object-fit:contain;transform:translate(-50%,-57%)}
+.focus-motion.motion-stacked .focus-photo,.focus-motion.motion-single .focus-photo{position:static;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;transform:none}
+.focus-motion.motion-stacked .motion-labels{display:none}
+.focus-motion.motion-single .motion-labels{grid-template-columns:1fr}
+.focus-motion.motion-stacked,.focus-motion.motion-unavailable{grid-template-rows:minmax(0,1fr) auto}
+.focus-motion.motion-unavailable{grid-template-rows:minmax(0,1fr)}
+
 /* ForgeForm post-set review */
 .form-set-summary{display:grid;gap:12px;margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(20,22,25,.88)}
 .form-set-summary h3,.form-set-summary h4,.form-set-summary p{margin:0}
