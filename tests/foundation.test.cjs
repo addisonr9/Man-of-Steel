@@ -261,3 +261,14 @@ test('post-set summaries expose measured coverage, target counts and missing dat
  const empty=scope.summarizeFormSet({exercise:'squat',samples:[],repEvents:[]});assert.equal(empty.coverage,null);assert.equal(empty.mean,null);
  assert.equal(scope.reviewAngle('hinge',{hipAngle:100,elbowAngle:90}),100);assert.equal(scope.reviewAngle('raise',{armElevation:85}),85);
 });
+
+test('movement history stores only bounded validated summary fields',()=>{
+ const s=read('src/form-coach.js'),scope=vm.createContext({});
+ vm.runInContext(s.slice(s.indexOf('function newAngleCycle()'),s.indexOf('function supportsPose()')),scope);
+ vm.runInContext(s.slice(s.indexOf('function reviewAngle('),s.indexOf('function renderFormSet(')),scope);
+ const analysis={exercise:'curl',createdAt:'2026-12-10T12:00:00Z',samples:[{elbowAngle:60,landmarks:[1]}],repEvents:[{durationSeconds:2,rangeTargetReached:true,minElbowAngle:60}]};
+ const row=scope.formHistoryEntry(analysis);assert.equal(row.count,1);assert.equal(row.coverage,1);assert.equal(row.reached,1);assert.equal(row.mean,2);
+ const clean=scope.cleanFormHistory([{...row,landmarks:[1],video:'private'}]);assert.equal(clean[0].video,undefined);assert.equal(clean[0].landmarks,undefined);
+ assert.throws(()=>scope.cleanFormHistory([row,row]));assert.throws(()=>scope.cleanFormHistory([{...row,reached:2}]));assert.throws(()=>scope.cleanFormHistory([{...row,coverage:2}]));assert.equal(scope.cleanFormHistory(undefined).length,0);
+ assert.equal(scope.formHistoryEntry({...analysis,samples:[]}),null);
+});
