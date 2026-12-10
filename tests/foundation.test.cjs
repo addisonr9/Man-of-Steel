@@ -228,5 +228,16 @@ test('curl cycle detector counts completed repetitions, rejects partial cycles a
 test('curl integration exposes exercise-specific UI and local replay metrics',()=>{
  const coach=read('src/form-coach.js'),app=read('src/app.js');
  assert.match(coach,/value="curl"/);assert.match(coach,/evaluateCurl\(p,v\)/);assert.match(coach,/minElbowAngle/);assert.match(coach,/rangeTargetReps/);
- assert.match(app,/\['bench','squat','curl','preview'\]/);
+ assert.match(app,/\['bench','squat','curl','press','raise','preview'\]/);
 });
+
+test('shoulder cycle detector counts complete cycles and distinguishes range targets',()=>{
+ const source=read('src/form-coach.js'),scope=vm.createContext({});
+ vm.runInContext(source.slice(source.indexOf('function newAngleCycle()'),source.indexOf('function supportsPose()')),scope);
+ const run=(mode,angles,loss=false)=>{const st=scope.newAngleCycle();return angles.map((a,i)=>scope.stepShoulderCycle(st,loss&&i===3?null:{angle:a,elevation:mode==='press'?90:a,torsoLean:8},i*.25,mode)).filter(Boolean)};
+ const press=[85,85,110,170,130,85,85],raise=[10,10,50,90,50,10,10];
+ for(const [mode,seq] of [['press',press],['raise',raise]]){const r=run(mode,seq);assert.equal(r.length,1);assert.equal(r[0].rangeTargetReached,true);assert.equal(r[0].peakAngle,Math.max(...seq));assert.equal(run(mode,seq,true).length,0);assert.equal(run(mode,seq.slice(0,5)).length,0)}
+ assert.equal(run('press',[85,85,110,145,130,85,85])[0].rangeTargetReached,false);
+ assert.equal(run('raise',[10,10,50,70,50,10,10])[0].rangeTargetReached,false);
+});
+test('shoulder modes use dedicated angle labels and workout routes',()=>{const coach=read('src/form-coach.js'),app=read('src/app.js');assert.match(coach,/value="press"/);assert.match(coach,/value="raise"/);assert.match(coach,/armElevation/);assert.match(coach,/peakAngle/);assert.match(app,/\?'press':/);assert.match(app,/\?'raise':/);});
