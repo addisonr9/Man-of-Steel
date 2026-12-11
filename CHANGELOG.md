@@ -10,9 +10,21 @@
 
 All notable documented changes to Man of Steel Training are recorded here, newest first. Historical version labels are preserved as originally published. Dates are omitted where not verified. Update this file with each notable change; keep user-facing release notes and version metadata synchronized when publishing.
 
+## v5.0.0 staging candidate
+
+- Full, naturally scaled Focus exercise illustrations open an enlarged guide, with no duplicate overlays.
+- Resume opens at the first unfinished set; the next target is informational and never changes weights automatically.
+- Guided custom-program creation opens the completed first workout directly.
+- Both static packages validate all 34 exercise sheets; staging and production use separate storage/cache namespaces.
+- Existing workout data requires no migration. ForgeForm movement summaries remain optional and local.
+- Before production: physical iPhone camera/record/replay, touch, airplane-mode, and backup/restore checks; separate approval required. Roll back to the prior known-good staging artifact while retaining stored profiles.
+
 ## Unreleased — v5.0 Architecture and Sustainability
 
 ### Changed
+- Resume unfinished workouts at the next unchecked set from Home.
+- Show the next progression target beside previous sets in Focus mode without changing logged values.
+- Package and validate exercise photos for both build modes and cache the guides for offline use.
 - Separate the HTML shell, CSS, application controller and startup script.
 - Extract shared validation and timer utilities, workout draft/session logic and analytics calculations into independent scripts.
 - Centralize profile persistence behind a storage adapter while retaining existing storage keys and payload compatibility.
