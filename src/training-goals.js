@@ -8,8 +8,37 @@ function goalProfilePanel(){const p=current(),m=cleanMeasurements(p.measurements
 
 
 function goalRange(e,goal=current().trainingGoal){const g=validGoal(goal),isolation=/raise|curl|fly|crusher|extension|calf/i.test(e[0]);if(g==='strength')return isolation?[8,12]:[4,6];if(g==='muscle')return [8,12];if(g==='endurance')return [12,20];const m=String(e[3]).match(/(\d+)\s*[–—-]\s*(\d+)/);return m?[+m[1],+m[2]]:[e[2],e[2]]}
-function exerciseTip(e,rows,finished){let out='';if(bodyweightExercise(e[0])){const w=cleanMeasurements(current().measurements).weightLb;out+='<p class="progression-tip">Bodyweight exercise'+(w?' · profile weight '+w+' lb':'')+'. Log only extra weight; enter 0 if unweighted. Body weight is not the actual resistance at every joint.</p>'}if(finished||timedExercise(e)||bodyweightExercise(e[0]))return out;const range=goalRange(e),g=validGoal(current().trainingGoal);if(g!=='program')out+='<p class="muted">Goal range: '+range.join('–')+' reps · adjust load and reps as needed.</p>';const pid=current().activePlan;const prior=data.history.slice().reverse().filter(h=>h.planId===pid||(!h.planId&&pid==='initial')).map(h=>({date:h.date,e:h.exercises.find(x=>x.name===e[0])})).filter(h=>h.e&&h.e.sets.some(x=>x.c));if(!prior.length)return out;const last=prior[0],sets=last.e.sets.filter(x=>x.c),n=e[4]||3,weight=sets[0]?.w;if(sets.length===n&&weight>0&&sets.every(x=>x.w===weight&&x.r>=range[1])){if(sets.some(x=>validRIR(x.rir)&&x.rir===0))return out+'<p class="progression-tip"><b>Repeat the current weight.</b> You reached the rep target, but at least one set had no reps in reserve. Aim for controlled reps with some reserve before increasing.</p>';const allEffort=sets.every(x=>validRIR(x.rir));if(allEffort&&sets.every(x=>x.rir>=2))return out+'<p class="progression-tip"><b>Ready to consider more weight.</b> All '+n+' sets met the rep target with at least 2 reps in reserve. Try the smallest available increase if form remains controlled.</p>';out+='<p class="progression-tip"><b>Next workout: consider more weight.</b> Last session: '+sets.length+' sets at '+weight+' lb reached '+range[1]+' reps or more. If technique was controlled and you had 1–2 reps left, try the smallest available increase; otherwise repeat.</p>'}else if(sets.length)out+='<p class="progression-tip">Last session: '+sets.map(x=>x.w+' lb × '+x.r).join(' · ')+'. Aim for consistent reps before increasing weight.</p>';return out}
-
+function assessExerciseProgression(e,history,planId,range){
+ const last=history.slice().reverse().filter(h=>h.planId===planId||(!h.planId&&planId==='initial')).map(h=>h.exercises.find(x=>x.name===e[0]&&(typeof x.timed!=='boolean'||x.timed===timedExercise(e)))).find(x=>x?.sets.some(s=>s.c));
+ if(!last)return {action:'start'};
+ const sets=last.sets.filter(s=>s.c),planned=e[4]||3,first=sets[0].w,
+  weight=first>0&&sets.every(s=>s.w===first)?first:null;
+ if(sets.length!==planned||weight===null||!sets.every(s=>s.r>=range[1]))return {action:'repeat',reason:'build',weight,sets};
+ if(sets.some(s=>validRIR(s.rir)&&s.rir===0))return {action:'repeat',reason:'effort',weight,sets};
+ return {action:'increase',confirmed:sets.every(s=>validRIR(s.rir)&&s.rir>=2),weight,sets};
+}
+function nextExerciseTarget(e,finished){
+ if(finished)return '';
+ if(timedExercise(e)||bodyweightExercise(e[0]))return e[3];
+ const range=goalRange(e),decision=assessExerciseProgression(e,data.history,current().activePlan,range),reps=(range[0]===range[1]?range[0]:range.join('–'))+' reps';
+ if(decision.action==='increase')return decision.confirmed?'Try the smallest increase':'Consider the smallest increase if form was solid';
+ if(decision.action==='repeat')return decision.weight===null?'Match last session’s loads':'Repeat '+decision.weight+' lb';
+ return 'Start with your plan · '+reps;
+}
+function exerciseTip(e,rows,finished){
+ let out='';
+ if(bodyweightExercise(e[0])){const w=cleanMeasurements(current().measurements).weightLb;out+='<p class="progression-tip">Bodyweight exercise'+(w?' · profile weight '+w+' lb':'')+'. Log only extra weight; enter 0 if unweighted. Body weight is not the actual resistance at every joint.</p>'}
+ if(finished||timedExercise(e)||bodyweightExercise(e[0]))return out;
+ const range=goalRange(e),g=validGoal(current().trainingGoal);
+ if(g!=='program')out+='<p class="muted">Goal range: '+range.join('–')+' reps · adjust your planned sets if desired.</p>';
+ const decision=assessExerciseProgression(e,data.history,current().activePlan,range);
+ if(decision.action==='start')return out;
+ const {sets,weight}=decision;
+ if(decision.reason==='effort')return out+'<p class="progression-tip"><b>Repeat the current weight.</b> You reached the rep target, but at least one set had no reps in reserve. Aim for controlled reps with some reserve before increasing.</p>';
+ if(decision.action==='increase'&&decision.confirmed)return out+'<p class="progression-tip"><b>Ready to consider more weight.</b> All '+sets.length+' sets met the rep target with at least 2 reps in reserve. Try the smallest available increase if form remains controlled.</p>';
+ if(decision.action==='increase')return out+'<p class="progression-tip"><b>Next workout: consider more weight.</b> Last session: '+sets.length+' sets at '+weight+' lb reached '+range[1]+' reps or more. If technique was controlled and you had 1–2 reps left, try the smallest available increase; otherwise repeat.</p>';
+ return out+'<p class="progression-tip">Last session: '+sets.map(x=>x.w+' lb × '+x.r).join(' · ')+'. Aim for consistent reps before increasing weight.</p>';
+}
 function goalRepTarget(e,goal){if(timedExercise(e)||validGoal(goal)==='program')return e[2];const range=goalRange(e,goal);return Math.round((range[0]+range[1])/2)}
 function goalTargetLabel(e,goal){return timedExercise(e)||validGoal(goal)==='program'?e[3]:goalRange(e,goal).join('–')+' reps'}
 function goalDraftExercises(exercises,goal){return exercises.map(e=>[e[0],e[1],goalRepTarget(e,goal),e[3],e[4]])}
