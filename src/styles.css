@@ -192,3 +192,8 @@ body.exercise-fullscreen .focus-screen.focus-short{padding-top:max(4px,env(safe-
 .motion-cue{color:var(--muted);font-size:11px;text-align:center;padding-bottom:3px}
 .focus-motion.motion-unavailable{grid-template-rows:minmax(0,1fr)}
 .motion-unavailable .motion-labels,.motion-unavailable .motion-cue{display:none}
+
+/* Focus exercise sheets: natural proportions, no clipping or masking. */
+.focus-sheet{background:transparent;border-radius:0;grid-template-rows:minmax(0,1fr);gap:0}
+.focus-sheet .focus-photo-frame{display:grid;place-items:center;width:100%;height:100%;min-height:0;min-width:0;padding:0;border:0;border-radius:0;background:transparent;overflow:visible;box-shadow:none}
+.focus-sheet .focus-photo{display:block;width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;object-position:center;position:static;transform:none;aspect-ratio:auto;mask-image:none;-webkit-mask-image:none}
